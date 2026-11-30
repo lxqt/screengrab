@@ -21,7 +21,7 @@
     <message>
         <location filename="../src/core/ui/about.cpp" line="99"/>
         <source>is a crossplatform application for fast creating screenshots of your desktop.</source>
-        <translation>ir starpplatformu lietotne ātrai darbvirsmas ekrānuzņēmumu veidošanai.</translation>
+        <translation>ir starpplatformu lietotne ātrai darbvirsmas ekrānattēlu veidošanai.</translation>
     </message>
     <message>
         <location filename="../src/core/ui/about.cpp" line="101"/>
@@ -148,22 +148,22 @@
     <message>
         <location filename="../src/core/core.cpp" line="66"/>
         <source>is a crossplatform application for fast creating screenshots of your desktop.</source>
-        <translation>ir starpplatformu lietotne ātrai darbvirsmas ekrānuzņēmumu veidošanai.</translation>
+        <translation>ir starpplatformu lietotne ātrai darbvirsmas ekrānattēlu veidošanai.</translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="70"/>
         <source>Take a fullscreen screenshot</source>
-        <translation>Uzņemt visa ekrāna ekrānuzņēmumu</translation>
+        <translation>Uzņemt visa ekrāna ekrānattēlu</translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="74"/>
         <source>Take a screenshot of the active window</source>
-        <translation>Uzņemt aktīvā loga ekrānuzņēmumu</translation>
+        <translation>Uzņemt aktīvā loga ekrānattēlu</translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="78"/>
         <source>Take a screenshot of a selection of the screen</source>
-        <translation>Uzņemt ekrāna atlasītā apgabala ekrānuzņēmumu</translation>
+        <translation>Uzņemt ekrāna atlasītā apgabala ekrānattēlu</translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="82"/>
@@ -173,7 +173,7 @@
     <message>
         <location filename="../src/core/core.cpp" line="85"/>
         <source>Save screenshot and exit, without showing window</source>
-        <translation>Saglabāt ekrānuzņēmumu un iziet, nerādot logu</translation>
+        <translation>Saglabāt ekrānattēlu un iziet, nerādot logu</translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="587"/>
@@ -188,12 +188,12 @@
     <message>
         <location filename="../src/core/core.cpp" line="609"/>
         <source>Name of saved file is copied to the clipboard</source>
-        <translation>Saglabātā faila nosaukums ir nokopēts starpliktuvē</translation>
+        <translation>Saglabātās datnes nosaukums ir nokopēts starpliktuvē</translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="615"/>
         <source>Path to saved file is copied to the clipboard</source>
-        <translation>Saglabātā faila ceļš ir nokopēts starpliktuvē</translation>
+        <translation>Saglabātās datnes ceļš ir nokopēts starpliktuvē</translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="638"/>
@@ -203,7 +203,7 @@
     <message>
         <location filename="../src/core/core.cpp" line="638"/>
         <source>Screenshot is copied to clipboard</source>
-        <translation>Ekrānuzņēmums ir nokopēts starpliktuvē</translation>
+        <translation>Ekrānattēls ir nokopēts starpliktuvē</translation>
     </message>
 </context>
 <context>
@@ -226,7 +226,7 @@
     <message>
         <location filename="../src/core/ui/mainwindow.ui" line="115"/>
         <source>Type of screenshot</source>
-        <translation>Ekrānuzņēmuma tips</translation>
+        <translation>Ekrānattēla tips</translation>
     </message>
     <message>
         <location filename="../src/core/ui/mainwindow.cpp" line="85"/>
@@ -259,7 +259,7 @@
     <message>
         <location filename="../src/core/ui/mainwindow.ui" line="157"/>
         <source>Delay in seconds before taking screenshot</source>
-        <translation>Aizture sekundēs pirms ekrānuzņēmuma uzņemšanas</translation>
+        <translation>Aizture sekundēs pirms ekrānattēla uzņemšanas</translation>
     </message>
     <message>
         <location filename="../src/core/ui/mainwindow.ui" line="160"/>
@@ -324,12 +324,12 @@
     <message>
         <location filename="../src/core/ui/mainwindow.cpp" line="367"/>
         <source>Screenshot </source>
-        <translation>Ekrānuzņēmums </translation>
+        <translation>Ekrānattēls </translation>
     </message>
     <message>
         <location filename="../src/core/ui/mainwindow.cpp" line="371"/>
         <source>Double click to open screenshot in external default image viewer</source>
-        <translation>Veiciet dubultklikšķi, lai atvērtu ekrānuzņēmumu ārējā noklusējuma attēlu skatītājā</translation>
+        <translation>Veiciet dubultklikšķi, lai atvērtu ekrānattēlu ārējā noklusējuma attēlu skatītājā</translation>
     </message>
     <message>
         <location filename="../src/core/ui/mainwindow.cpp" line="380"/>
@@ -345,7 +345,7 @@
     <message>
         <location filename="../src/core/ui/mainwindow.cpp" line="625"/>
         <source>%1 Files</source>
-        <translation>%1 faili</translation>
+        <translation>%1 datnes</translation>
     </message>
     <message>
         <location filename="../src/core/ui/mainwindow.cpp" line="647"/>
@@ -363,7 +363,7 @@ to take a screenshot,
 or press Escape to cancel.</source>
         <translation>Noklikšķiniet un velciet, lai uzzīmētu taisnstūri,
 veiciet dubultklikšķi vai nospiediet Enter,
-lai uzņemtu ekrānuzņēmumu,
+lai uzņemtu ekrānattēlu,
 vai nospiediet Escape, lai atceltu.</translation>
     </message>
     <message>
@@ -375,7 +375,7 @@ to take a screenshot.</source>
         <translation>Noklikšķiniet un velciet, lai uzzīmētu taisnstūri,
 ar labo klikšķi pielāgojiet malām,
 veiciet dubultklikšķi vai nospiediet Enter,
-lai uzņemtu ekrānuzņēmumu.</translation>
+lai uzņemtu ekrānattēlu.</translation>
     </message>
     <message>
         <location filename="../src/core/regionselect.cpp" line="305"/>
@@ -435,7 +435,7 @@ lai uzņemtu ekrānuzņēmumu.</translation>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="50"/>
         <source>Shortcuts</source>
-        <translation>Īsinājumtaustiņi</translation>
+        <translation>Saīsnes</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="74"/>
@@ -450,7 +450,7 @@ lai uzņemtu ekrānuzņēmumu.</translation>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="93"/>
         <source>Browse filesystem</source>
-        <translation>Pārlūkot failu sistēmu</translation>
+        <translation>Pārlūkot datņu sistēmu</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="96"/>
@@ -460,7 +460,7 @@ lai uzņemtu ekrānuzņēmumu.</translation>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="106"/>
         <source>Default file</source>
-        <translation>Noklusējuma fails</translation>
+        <translation>Noklusējuma datne</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="119"/>
@@ -470,7 +470,7 @@ lai uzņemtu ekrānuzņēmumu.</translation>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="126"/>
         <source>Default filename</source>
-        <translation>Noklusējuma faila nosaukums</translation>
+        <translation>Noklusējuma datnes nosaukums</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="137"/>
@@ -485,7 +485,7 @@ lai uzņemtu ekrānuzņēmumu.</translation>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="169"/>
         <source>Copy file name to the clipboard when saving</source>
-        <translation>Saglabājot kopēt faila nosaukumu starpliktuvē</translation>
+        <translation>Saglabājot kopēt datnes nosaukumu starpliktuvē</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="183"/>
@@ -495,12 +495,12 @@ lai uzņemtu ekrānuzņēmumu.</translation>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="188"/>
         <source>Copy file name only</source>
-        <translation>Kopēt tikai faila nosaukumu</translation>
+        <translation>Kopēt tikai datnes nosaukumu</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="193"/>
         <source>Copy full file path</source>
-        <translation>Kopēt pilnu faila ceļu</translation>
+        <translation>Kopēt pilnu datnes ceļu</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="203"/>
@@ -510,17 +510,17 @@ lai uzņemtu ekrānuzņēmumu.</translation>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="209"/>
         <source>Image quality (1 - small file, 100 - high quality)</source>
-        <translation>Attēla kvalitāte (1 — mazs fails, 100 — augsta kvalitāte)</translation>
+        <translation>Attēla kvalitāte (1 — maza datne, 100 — augsta kvalitāte)</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="274"/>
         <source>Inserting current date time into saved filename</source>
-        <translation>Ievietot saglabātā faila nosaukumā pašreizējo datumu un laiku</translation>
+        <translation>Ievietot saglabātās datnes nosaukumā pašreizējo datumu un laiku</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="277"/>
         <source>Insert current date and time in file name</source>
-        <translation>Ievietot faila nosaukumā pašreizējo datumu un laiku</translation>
+        <translation>Ievietot datnes nosaukumā pašreizējo datumu un laiku</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="286"/>
@@ -535,17 +535,17 @@ lai uzņemtu ekrānuzņēmumu.</translation>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="321"/>
         <source>Automatically saving screenshots in grabbing process</source>
-        <translation>Uzņemšanas laikā automātiski saglabāt ekrānuzņēmumus</translation>
+        <translation>Uzņemšanas laikā automātiski saglabāt ekrānattēlus</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="324"/>
         <source>Autosave screenshot</source>
-        <translation>Automātiski saglabāt ekrānuzņēmumu</translation>
+        <translation>Automātiski saglabāt ekrānattēlu</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="336"/>
         <source>Save first screenshot</source>
-        <translation>Saglabāt pirmo ekrānuzņēmumu</translation>
+        <translation>Saglabāt pirmo ekrānattēlu</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="345"/>
@@ -627,22 +627,22 @@ var kļūt lielāks, lai pielāgotos ārējām malām</translation>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="516"/>
         <source>Shortcut</source>
-        <translation>Īsinājumtaustiņš</translation>
+        <translation>Saīsne</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="521"/>
         <source>New screen</source>
-        <translation>Jauns ekrānuzņēmums</translation>
+        <translation>Jauns ekrānattēls</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="526"/>
         <source>Save screen</source>
-        <translation>Saglabāt ekrānuzņēmumu</translation>
+        <translation>Saglabāt ekrānattēlu</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="531"/>
         <source>Copy screen</source>
-        <translation>Kopēt ekrānuzņēmumu</translation>
+        <translation>Kopēt ekrānattēlu</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="541"/>
@@ -652,7 +652,7 @@ var kļūt lielāks, lai pielāgotos ārējām malām</translation>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="551"/>
         <source>Selected shortcut:</source>
-        <translation>Atlasītais īsinājumtaustiņš:</translation>
+        <translation>Atlasītā saīsne:</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="558"/>
