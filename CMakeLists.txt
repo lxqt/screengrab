@@ -179,8 +179,10 @@ target_compile_definitions(screengrab
 	VERSION="${SCREENGRAB_VERSION}"
 )
 
-qt6_generate_wayland_protocol_client_sources(screengrab FILES
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/core/wayland/wlr-screencopy-unstable-v1.xml
+qt6_generate_wayland_protocol_client_sources(screengrab
+    PRIVATE_CODE
+    FILES
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/core/wayland/wlr-screencopy-unstable-v1.xml
 )
 
 # installing
