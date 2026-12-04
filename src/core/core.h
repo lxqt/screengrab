@@ -38,8 +38,17 @@
 #include <QProcess>
 #include <QCommandLineParser>
 #include <QCommandLineOption>
+#include <QHash>
+#include <QList>
+#include <QPointer>
+#include <QTemporaryFile>
 
 #include <QDebug>
+
+#include <functional>
+#include <memory>
+
+class XdgDesktopFile;
 
 struct StateNotifyMessage {
     QString header;
@@ -93,6 +102,7 @@ public:
     QString getTempFilename(const QString& format);
     void killTempFile();
     bool writeScreen(QString& fileName, QString& format, bool tmpScreen = false);
+    bool launchExternalApp(const XdgDesktopFile& app, const QString& fileName, const std::function<void()>& onFinished = {});
     void copyScreen();
     void openInExtViewer();
 
@@ -133,7 +143,9 @@ private:
 
     QCommandLineParser _cmdLine;
     ModuleManager _modules;
-    QString _tempFilename;
+    std::shared_ptr<QTemporaryFile> _tempFile;
+    QHash<QTemporaryFile*, int> _tempFileUsers;
+    QList<std::weak_ptr<QTemporaryFile>> _trackedTempFiles;
     Config *_conf;
     MainWindow *_wnd;
 

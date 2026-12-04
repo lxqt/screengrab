@@ -24,10 +24,11 @@
 #include <QBuffer>
 #include <QFile>
 #include <QDir>
-#include <QUuid>
 #include <QMimeDatabase>
 
 #include <QDebug>
+
+#include <utility>
 
 #include <XdgMimeApps>
 #include <qt6xdg/XdgDesktopFile>
@@ -110,6 +111,13 @@ Core* Core::instance()
 Core::~Core()
 {
     killTempFile();
+    for (const auto &weakFile : std::as_const(_trackedTempFiles))
+    {
+        if (auto tempFile = weakFile.lock())
+            tempFile->remove();
+    }
+    _trackedTempFiles.clear();
+    _tempFileUsers.clear();
     delete _selector;
     delete _pixelMap;
     _conf->killInstance();
@@ -530,32 +538,54 @@ Config *Core::config()
 
 void Core::updatePixmap()
 {
-    if (QFile::exists(_tempFilename))
+    if (_tempFile)
     {
-        _pixelMap->load(_tempFilename, "png");
-        _wnd->updatePixmap(_pixelMap);
+        const QString tempPath = _tempFile->fileName();
+        if (QFile::exists(tempPath))
+        {
+            _pixelMap->load(tempPath);
+            _wnd->updatePixmap(_pixelMap);
+        }
     }
 }
 
 QString Core::getTempFilename(const QString& format)
 {
-    if (_tempFilename.isEmpty())
+    QString safeFormat = format.isEmpty() ? QStringLiteral("png") : format;
+    safeFormat.remove(QLatin1Char('/'));
+    safeFormat.remove(QLatin1Char('\\'));
+    if (safeFormat.isEmpty())
+        safeFormat = QStringLiteral("png");
+
+    const QString suffix = QStringLiteral(".") + safeFormat;
+    if (_tempFile && _tempFile->isOpen() && _tempFile->fileName().endsWith(suffix, Qt::CaseInsensitive))
+        return _tempFile->fileName();
+
+    auto tempFile = std::make_shared<QTemporaryFile>(
+        QDir::tempPath() + QStringLiteral("/screenshot-XXXXXX") + suffix);
+    tempFile->setAutoRemove(true);
+
+    if (!tempFile->open())
     {
-        _tempFilename = QUuid::createUuid().toString();
-        int size = _tempFilename.size() - 2;
-        _tempFilename = _tempFilename.mid(1, size).left(8);
-        _tempFilename = QDir::tempPath() + QDir::separator()
-                        + QStringLiteral("screenshot-") + _tempFilename
-                        + QStringLiteral(".") + format;
+        qWarning() << "Failed to create temporary file:" << tempFile->errorString();
+        return QString();
     }
-    return _tempFilename;
+
+    if (!tempFile->setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner))
+    {
+        qWarning() << "Failed to set owner-only permissions on temporary file:" << tempFile->fileName();
+        return QString();
+    }
+
+    _tempFile = std::move(tempFile);
+    _trackedTempFiles.removeIf([](const std::weak_ptr<QTemporaryFile> &w) { return w.expired(); });
+    _trackedTempFiles.append(_tempFile);
+    return _tempFile->fileName();
 }
 
 void Core::killTempFile()
 {
-    if (QFile::exists(_tempFilename))
-        QFile::remove(_tempFilename);
-    _tempFilename.clear();
+    _tempFile.reset();
 }
 
 bool Core::writeScreen(QString& fileName, QString& format, bool tmpScreen)
@@ -567,10 +597,23 @@ bool Core::writeScreen(QString& fileName, QString& format, bool tmpScreen)
     // saving temp file
     if (tmpScreen)
     {
-        if (!fileName.isEmpty())
-            return _pixelMap->save(fileName, format.toLatin1().constData(), _conf->getImageQuality());
-        else
-            return false;
+        if (_tempFile && _tempFile->isOpen() && !fileName.isEmpty() && fileName == _tempFile->fileName())
+        {
+            if (!_tempFile->setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner))
+            {
+                qWarning() << "Failed to set owner-only permissions on temporary file" << fileName;
+                return false;
+            }
+            if (!_tempFile->seek(0) || !_tempFile->resize(0))
+            {
+                qWarning() << "Failed to prepare temporary file for writing" << fileName;
+                return false;
+            }
+            if (!_pixelMap->save(_tempFile.get(), format.toLatin1().constData(), _conf->getImageQuality()))
+                return false;
+            return _tempFile->flush();
+        }
+        return false;
     }
 
     // writing file
@@ -595,6 +638,68 @@ bool Core::writeScreen(QString& fileName, QString& format, bool tmpScreen)
     }
 
     return saved;
+}
+
+bool Core::launchExternalApp(const XdgDesktopFile& app, const QString& fileName, const std::function<void()>& onFinished)
+{
+    std::shared_ptr<QTemporaryFile> fileHandle;
+    if (_tempFile && _tempFile->fileName() == fileName)
+        fileHandle = _tempFile;
+
+    QStringList args = app.expandExecString(QStringList() << fileName);
+    const bool useDetached = args.isEmpty()
+                             || app.value(QStringLiteral("DBusActivatable")).toBool()
+                             || app.value(QStringLiteral("Terminal")).toBool();
+    if (useDetached)
+        return app.startDetached(QStringList() << fileName);
+
+    const QString program = args.takeFirst();
+    auto *proc = new QProcess();
+    const QString workDir = app.value(QStringLiteral("Path")).toString();
+    if (!workDir.isEmpty())
+        proc->setWorkingDirectory(workDir);
+
+    if (fileHandle)
+        _tempFileUsers[fileHandle.get()]++;
+
+    QPointer<Core> self(this);
+    auto finishedOnce = std::make_shared<bool>(false);
+    auto cleanup = [self, proc, fileHandle, onFinished, finishedOnce]() mutable {
+        if (*finishedOnce)
+            return;
+        *finishedOnce = true;
+
+        if (onFinished)
+            onFinished();
+
+        if (fileHandle)
+        {
+            if (self)
+            {
+                auto it = self->_tempFileUsers.find(fileHandle.get());
+                if (it != self->_tempFileUsers.end())
+                {
+                    if (--(*it) <= 0)
+                        self->_tempFileUsers.erase(it);
+                }
+                if (!self->_tempFileUsers.contains(fileHandle.get()) && self->_tempFile == fileHandle)
+                    self->_tempFile.reset();
+            }
+            fileHandle.reset();
+        }
+        proc->deleteLater();
+    };
+
+    connect(proc, &QProcess::finished, proc, [cleanup](int, QProcess::ExitStatus) mutable {
+        cleanup();
+    });
+    connect(proc, &QProcess::errorOccurred, proc, [cleanup](QProcess::ProcessError error) mutable {
+        if (error == QProcess::FailedToStart)
+            cleanup();
+    });
+
+    proc->start(program, args);
+    return true;
 }
 
 QString Core::copyFileNameToCliipboard(QString file)
@@ -647,16 +752,22 @@ void Core::openInExtViewer()
         if (format.isEmpty())
             format = QLatin1String("png");
 
-        QString tempFileName = getTempFilename(format);
-        writeScreen(tempFileName, format, true);
-
         QMimeDatabase db;
         XdgMimeApps mimeAppsDb;
-        QMimeType mt = db.mimeTypeForFile(tempFileName);
+        QMimeType mt = db.mimeTypeForFile(QStringLiteral("screenshot.") + format, QMimeDatabase::MatchExtension);
         auto app = mimeAppsDb.defaultApp(mt.name());
         if (app != nullptr)
         {
-            app->startDetached(QStringList() << tempFileName);
+            QString tempFileName = getTempFilename(format);
+            if (!tempFileName.isEmpty() && writeScreen(tempFileName, format, true))
+            {
+                if (!launchExternalApp(*app, tempFileName))
+                    killTempFile();
+            }
+            else
+            {
+                killTempFile();
+            }
             delete app;
         }
     }
