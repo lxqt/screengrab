@@ -120,6 +120,9 @@ private:
 
     void getActiveWindow();
     void grabCursor(int offsetX, int offsetY);
+    QString buildSaveFilePath(const QString &format, int collisionAttempt = 0);
+    bool savePixmapToFd(int fd, const QString &format);
+    void notifySaved(const QString &fileName);
     bool checkExsistFile(const QString &path);
     QString copyFileNameToCliipboard(QString file);
     void sendNotify(const StateNotifyMessage& message);
