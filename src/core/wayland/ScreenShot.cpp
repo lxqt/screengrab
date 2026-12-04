@@ -24,6 +24,7 @@
  **/
 
 #include <wayland-client.h>
+#include <sys/mman.h>
 #include "ScreenShot.h"
 #include "ScreenCopy.h"
 
@@ -144,37 +145,62 @@ LXQt::Wayland::ScreenShot::ScreenShot(bool drawCursor, QScreen *screen, const QR
     buffer = new LXQt::Wayland::ScreenFrameBuffer;
 
     QObject::connect(frame, &LXQt::Wayland::ScreenCopyFrame::bufferDone, this, [this, shm]() {
-        for (LXQt::Wayland::FrameBufferInfo info: frame->availableFormats())
+        bool started = false;
+        for (const LXQt::Wayland::FrameBufferInfo &info: frame->availableFormats())
         {
             if (mFormats.contains(info.format))
             {
-                buffer->initializeBuffer(info, shm);
-
-                if (buffer->buffer == nullptr)
+                if (!buffer->initializeBuffer(info, shm) || buffer->buffer == nullptr)
                 {
-                    qWarning() << "Failed to create buffer with format" << buffer->info.format;
+                    qWarning() << "Failed to create buffer with format" << info.format;
                     continue;
                 }
 
                 frame->attachBuffer(buffer);
                 frame->copy();
+                started = true;
+                break;
             }
+        }
+        if (!started)
+        {
+            Q_EMIT screenShotReady(QPixmap());
         }
     });
 
     QObject::connect(frame, &LXQt::Wayland::ScreenCopyFrame::ready, this, [this]
                      (LXQt::Wayland::ScreenFrameBuffer *buffer) {
-        if (buffer == nullptr)
+        if (buffer == nullptr || buffer->data == nullptr || buffer->data == MAP_FAILED)
         {
             //qDebug() << "Screenshot failed";
             Q_EMIT screenShotReady(QPixmap());
             return;
         }
-        QImage img((uchar *)buffer->data,
-                   buffer->info.width,
-                   buffer->info.height,
-                   buffer->info.stride,
+        if (!mFormats.contains(buffer->info.format))
+        {
+            qWarning() << "Unsupported Wayland buffer format:" << buffer->info.format;
+            Q_EMIT screenShotReady(QPixmap());
+            return;
+        }
+        size_t requiredSize = 0;
+        if (!LXQt::Wayland::ScreenFrameBuffer::validateBufferInfo(buffer->info, requiredSize) ||
+            requiredSize > buffer->mappedSize)
+        {
+            qWarning() << "Invalid Wayland buffer dimensions or size exceeds mapped allocation";
+            Q_EMIT screenShotReady(QPixmap());
+            return;
+        }
+        QImage img(static_cast<const uchar *>(buffer->data),
+                   static_cast<int>(buffer->info.width),
+                   static_cast<int>(buffer->info.height),
+                   static_cast<qsizetype>(buffer->info.stride),
                    mFormats[buffer->info.format]);
+        if (img.isNull())
+        {
+            qWarning() << "Failed to construct QImage from Wayland buffer";
+            Q_EMIT screenShotReady(QPixmap());
+            return;
+        }
         QPixmap px;
         px.convertFromImage(img);
         Q_EMIT screenShotReady(px);

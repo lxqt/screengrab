@@ -25,6 +25,8 @@
 
 #pragma once
 
+#include <cstddef>
+
 #include <QMap>
 #include <QRect>
 #include <QImage>
@@ -59,13 +61,15 @@ namespace LXQt {
         } BufferTimeStamp;
 
         typedef struct _buffer {
-            struct wl_buffer *buffer = nullptr;
-            void             *data   = nullptr;
-            FrameBufferInfo  info;
+            struct wl_buffer *buffer     = nullptr;
+            void             *data       = nullptr;
+            size_t           mappedSize  = 0;
+            FrameBufferInfo  info{};
             BufferTimeStamp  time;
 
             ~_buffer();
             bool initializeBuffer( FrameBufferInfo, wl_shm *shm );
+            static bool validateBufferInfo( const FrameBufferInfo &bufInfo, size_t &requiredSize );
         } ScreenFrameBuffer;
     }
 }

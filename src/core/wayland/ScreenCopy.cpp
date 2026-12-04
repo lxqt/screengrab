@@ -56,6 +56,9 @@
 #include <unistd.h>
 #include <assert.h>
 
+#include <cstdint>
+#include <limits>
+
 #include <QObject>
 #include <QDebug>
 #include <QImage>
@@ -91,14 +94,78 @@ wl_output * getWlOutputFromQScreen( QScreen *screen ) {
 }
 
 
+namespace {
+    constexpr size_t kMaxScreenCopyBufferSize = 512ULL * 1024ULL * 1024ULL; // 512 MiB cap
+
+    size_t bytesPerPixelForFormat( wl_shm_format format ) {
+        switch ( format ) {
+            case WL_SHM_FORMAT_XRGB8888:
+            case WL_SHM_FORMAT_ARGB8888:
+            case WL_SHM_FORMAT_XBGR8888:
+            case WL_SHM_FORMAT_ABGR8888:
+                return 4;
+            default:
+                return 0;
+        }
+    }
+}
+
+
 LXQt::Wayland::_buffer::~_buffer() {
     if ( buffer ) {
         wl_buffer_destroy( buffer );
     }
 
-    if ( ( data != MAP_FAILED ) && data ) {
-        munmap( data, info.stride * info.height );
+    if ( ( data != MAP_FAILED ) && data && mappedSize > 0 ) {
+        munmap( data, mappedSize );
     }
+}
+
+
+bool LXQt::Wayland::ScreenFrameBuffer::validateBufferInfo( const LXQt::Wayland::FrameBufferInfo &bufInfo, size_t &requiredSize ) {
+    requiredSize = 0;
+
+    const size_t bpp = bytesPerPixelForFormat( bufInfo.format );
+    if ( bpp == 0 ) {
+        return false;
+    }
+
+    if ( bufInfo.width == 0 || bufInfo.height == 0 || bufInfo.stride == 0 ) {
+        return false;
+    }
+
+    constexpr uint32_t kMaxIntDim = static_cast<uint32_t>( std::numeric_limits<int>::max() );
+    constexpr uint32_t kMaxInt32  = static_cast<uint32_t>( std::numeric_limits<int32_t>::max() );
+    if ( bufInfo.width > kMaxIntDim || bufInfo.height > kMaxIntDim || bufInfo.stride > kMaxIntDim ||
+         bufInfo.width > kMaxInt32 || bufInfo.height > kMaxInt32 || bufInfo.stride > kMaxInt32 ) {
+        return false;
+    }
+
+    const size_t width  = static_cast<size_t>( bufInfo.width );
+    const size_t height = static_cast<size_t>( bufInfo.height );
+    const size_t stride = static_cast<size_t>( bufInfo.stride );
+
+    if ( width > std::numeric_limits<size_t>::max() / bpp ) {
+        return false;
+    }
+
+    const size_t minStride = width * bpp;
+    if ( stride < minStride ) {
+        return false;
+    }
+
+    if ( height > std::numeric_limits<size_t>::max() / stride ) {
+        return false;
+    }
+
+    const size_t totalSize = stride * height;
+    if ( totalSize > kMaxScreenCopyBufferSize ||
+         totalSize > static_cast<size_t>( std::numeric_limits<int32_t>::max() ) ) {
+        return false;
+    }
+
+    requiredSize = totalSize;
+    return true;
 }
 
 
@@ -113,92 +180,114 @@ bool LXQt::Wayland::ScreenFrameBuffer::initializeBuffer( LXQt::Wayland::FrameBuf
 
     // If buffer exists and info is the same, return true
     if ( sameInfo && ( buffer != nullptr ) ) {
-        return true;
+        size_t requiredSize = 0;
+        if ( validateBufferInfo( bufInfo, requiredSize ) && mappedSize >= requiredSize ) {
+            return true;
+        }
     }
 
-    // Clean up existing resources if parameters changed
+    // Clean up existing resources if parameters changed or are invalid
     if ( buffer ) {
         wl_buffer_destroy( buffer );
         buffer = nullptr;
     }
 
-    if ( ( data != MAP_FAILED ) && data ) {
-        munmap( data, info.stride * info.height );
-        data = nullptr;
+    if ( ( data != MAP_FAILED ) && data && mappedSize > 0 ) {
+        munmap( data, mappedSize );
+    }
+    data       = nullptr;
+    mappedSize = 0;
+    info       = {};
+
+    size_t totalSize = 0;
+    if ( !validateBufferInfo( bufInfo, totalSize ) ) {
+        qCritical() << "Invalid Wayland framebuffer parameters:"
+                    << "format=" << bufInfo.format
+                    << "width=" << bufInfo.width
+                    << "height=" << bufInfo.height
+                    << "stride=" << bufInfo.stride;
+        return false;
     }
 
-    // Update info with new buffer parameters
-    info = bufInfo;
+    if ( shm == nullptr ) {
+        qCritical() << "Unable to allocate shared memory";
+        return false;
+    }
 
     //qDebug() << "Creating fresh buffer";
 
-    int size = info.stride * info.height;
-
     char shm_name[] = "/tmp/wayqt-screencopy-shared-XXXXXX";
     int  fd         = mkstemp( shm_name );
-
-    // Handle potential EINTR during ftruncate
-    int ret;
-    do {
-        ret = ftruncate( fd, size );
-    } while ( ret == -1 && errno == EINTR );
-
-    if ( ret < 0 ) {
-        qCritical() << "Failed to create temporary file";
-
-        /** Failed to create backing file */
+    if ( fd < 0 ) {
+        qCritical() << "Failed to create temporary file:" << strerror( errno );
         return false;
     }
 
     // Unlink immediately after creation for security
     unlink( shm_name );
 
-    data = mmap( NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0 );
+    // Handle potential EINTR during ftruncate
+    int ret;
+    do {
+        ret = ftruncate( fd, static_cast<off_t>( totalSize ) );
+    } while ( ret == -1 && errno == EINTR );
 
-    if ( data == MAP_FAILED ) {
+    if ( ret < 0 ) {
+        qCritical() << "Failed to resize temporary file:" << strerror( errno );
+        close( fd );
+
+        /** Failed to create backing file */
+        return false;
+    }
+
+    void *mapped = mmap( NULL, totalSize, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0 );
+
+    if ( mapped == MAP_FAILED ) {
         qCritical() << "Creating mmap failed:" << strerror( errno );
         close( fd );
 
         return false;
     }
 
-    if ( shm == nullptr ) {
-        qCritical() << "Unable to allocate shared memory";
-
-        /** Release the mapped memory and close the fd */
-        munmap( data, size );
-        close( fd );
-
-        return false;
-    }
-
-    struct wl_shm_pool *pool = wl_shm_create_pool( shm, fd, size );
+    struct wl_shm_pool *pool = wl_shm_create_pool( shm, fd, static_cast<int32_t>( totalSize ) );
 
     if ( pool == nullptr ) {
         qCritical() << "Failed to create SHM pool";
 
         /** Release the mapped memory and close the fd */
-        munmap( data, size );
+        munmap( mapped, totalSize );
         close( fd );
 
         return false;
     }
 
     /** Create the buffer */
-    buffer = wl_shm_pool_create_buffer( pool, 0, info.width, info.height, info.stride, info.format );
+    struct wl_buffer *newBuffer = wl_shm_pool_create_buffer(
+        pool,
+        0,
+        static_cast<int32_t>( bufInfo.width ),
+        static_cast<int32_t>( bufInfo.height ),
+        static_cast<int32_t>( bufInfo.stride ),
+        bufInfo.format
+    );
 
     /** Destroy the pool */
     wl_shm_pool_destroy( pool );
     close( fd );
 
-    if ( buffer == nullptr ) {
+    if ( newBuffer == nullptr ) {
         qCritical() << "Failed to create Wayland buffer";
 
         /** Release the mapped memory */
-        munmap( data, size );
+        munmap( mapped, totalSize );
 
         return false;
     }
+
+    buffer     = newBuffer;
+    data       = mapped;
+    mappedSize = totalSize;
+    info       = bufInfo;
 
     /** Everything went on smoothly!! */
     return true;
@@ -300,6 +389,11 @@ void LXQt::Wayland::ScreenCopyFrame::copy() {
 
 
 void LXQt::Wayland::ScreenCopyFrame::copyWithDamage() {
+    if ( mBuffer == nullptr ) {
+        qWarning() << "No buffer attached. Call attachBuffer(...) before calling this function.";
+        return;
+    }
+
     if ( mBuffer->buffer == nullptr ) {
         qWarning() << "Failed to create buffer with format" << mBuffer->info.format;
         return;
@@ -331,6 +425,11 @@ void LXQt::Wayland::ScreenCopyFrame::handleFlags( void *data, struct zwlr_screen
 
 void LXQt::Wayland::ScreenCopyFrame::handleReady( void *data, struct zwlr_screencopy_frame_v1 *, uint32_t secs_hi, uint32_t secs_lo, uint32_t nsecs ) {
     ScreenCopyFrame *scrnFrame = reinterpret_cast<ScreenCopyFrame *>( data );
+
+    if ( scrnFrame->mBuffer == nullptr || scrnFrame->mBuffer->data == nullptr ) {
+        emit scrnFrame->ready( nullptr );
+        return;
+    }
 
     scrnFrame->mBuffer->time.secs  = ( ( 1ll * secs_hi ) << 32ll ) | secs_lo;
     scrnFrame->mBuffer->time.nsecs = nsecs;
@@ -365,6 +464,10 @@ void LXQt::Wayland::ScreenCopyFrame::handleLinuxDmabuf( void *data, struct zwlr_
 
     // Emit a signal to notify about Linux DmaBuf availability
     emit scrnFrame->linuxDmabuf();
+
+    if ( width == 0 || height == 0 || width > std::numeric_limits<uint32_t>::max() / 4 ) {
+        return;
+    }
 
     // Optional: Add the DmaBuf format to received buffers
     FrameBufferInfo dmabufInfo = {
