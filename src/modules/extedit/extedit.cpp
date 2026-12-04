@@ -24,6 +24,7 @@
 #include <QtAlgorithms>
 #include <QDebug>
 #include <QMimeDatabase>
+#include <QPointer>
 
 ExtEdit::ExtEdit(QObject *parent) :
     QObject(parent), _watcherEditedFile(new QFileSystemWatcher(this))
@@ -39,7 +40,9 @@ QList<XdgAction*> ExtEdit::getActions()
 
 void ExtEdit::runExternalEditor()
 {
-    XdgAction *action = static_cast<XdgAction*>(sender());
+    XdgAction *action = qobject_cast<XdgAction*>(sender());
+    if (!action)
+        return;
 
     Core *core = Core::instance();
     QString format = core->config()->getSaveFormat();
@@ -47,9 +50,23 @@ void ExtEdit::runExternalEditor()
         format = QLatin1String("png");
 
     QString editFilename = core->getTempFilename(format);
-    core->writeScreen(editFilename, format, true);
-    action->desktopFile().startDetached(QStringList() << editFilename);
+    if (editFilename.isEmpty() || !core->writeScreen(editFilename, format, true))
+    {
+        core->killTempFile();
+        return;
+    }
+
     _watcherEditedFile->addPath(editFilename);
+    QPointer<ExtEdit> self(this);
+    const bool launched = core->launchExternalApp(action->desktopFile(), editFilename, [self, editFilename]() {
+        if (self && self->_watcherEditedFile)
+            self->_watcherEditedFile->removePath(editFilename);
+    });
+    if (!launched)
+    {
+        _watcherEditedFile->removePath(editFilename);
+        core->killTempFile();
+    }
 }
 
 void ExtEdit::editedFileChanged(const QString&)
@@ -64,10 +81,9 @@ void ExtEdit::createAppList()
     if (format.isEmpty())
         format = QLatin1String("png");
 
-    QString fileName = core->getTempFilename(format);
     QMimeDatabase db;
     XdgMimeApps mimeAppsDb;
-    QMimeType mt = db.mimeTypeForFile(fileName);
+    QMimeType mt = db.mimeTypeForFile(QStringLiteral("screenshot.") + format, QMimeDatabase::MatchExtension);
     const QList<XdgDesktopFile*> appList = mimeAppsDb.apps(mt.name());
 
     for (XdgDesktopFile *app : appList)
