@@ -23,11 +23,17 @@
 #include <QChar>
 #include <QBuffer>
 #include <QFile>
+#include <QFileInfo>
 #include <QDir>
 #include <QUuid>
 #include <QMimeDatabase>
 
 #include <QDebug>
+
+#include <cerrno>
+#include <cstring>
+#include <fcntl.h>
+#include <unistd.h>
 
 #include <XdgMimeApps>
 #include <qt6xdg/XdgDesktopFile>
@@ -464,43 +470,60 @@ void Core::grabCursor(int offsetX, int offsetY)
 #endif
 }
 
+QString Core::buildSaveFilePath(const QString &format, int collisionAttempt)
+{
+    QDir dir(_conf->getSaveDir());
+    const QString fileName = _conf->getSaveFileName();
+    const QString ext = QStringLiteral(".") + format;
+
+    if (_conf->getDateTimeInFilename())
+    {
+        QString dateStr;
+        if (collisionAttempt == 0)
+        {
+            dateStr = getDateTimeFileName();
+        }
+        else
+        {
+            QString dateFormat = _conf->getDateTimeTpl();
+            if (dateFormat.isEmpty())
+                dateFormat = QStringLiteral("yyyy-MM-dd-hh:mm:ss");
+            dateStr = QDateTime::currentDateTime().toString(dateFormat)
+                      + QStringLiteral("-") + _conf->getScrNumStr();
+        }
+        return fileName.isEmpty()
+               ? dir.filePath(dateStr + ext)
+               : dir.filePath(fileName) + QStringLiteral("-") + dateStr + ext;
+    }
+
+    const QString base = fileName.isEmpty()
+                         ? dir.filePath(QStringLiteral("screengrab"))
+                         : dir.filePath(fileName);
+    if (_conf->getScrNum() != 0)
+        return base + _conf->getScrNumStr() + ext;
+
+    return base + ext;
+}
+
 QString Core::getSaveFilePath(const QString &format)
 {
     QString initPath;
 
-    QDir dir(_conf->getSaveDir());
-    const QString fileName = _conf->getSaveFileName();
-    do
+    constexpr int kMaxAttempts = 10000;
+    for (int attempt = 0; attempt < kMaxAttempts; ++attempt)
     {
-        if (_conf->getDateTimeInFilename())
-        {
-            initPath = fileName.isEmpty()
-                       ? dir.filePath(getDateTimeFileName() + QStringLiteral(".") + format)
-                       : dir.filePath(fileName) + QStringLiteral("-") + getDateTimeFileName() + QStringLiteral(".") + format;
-        }
-        else
-        {
-            if (_conf->getScrNum() != 0)
-            {
-                initPath = fileName.isEmpty()
-                           ? dir.filePath(QStringLiteral("screengrab")) + _conf->getScrNumStr() + QStringLiteral(".") + format
-                           : dir.filePath(fileName) + _conf->getScrNumStr() + QStringLiteral(".") + format;
-            }
-            else
-            {
-                initPath = fileName.isEmpty()
-                           ? dir.filePath(QStringLiteral("screengrab")) + QStringLiteral(".") + format
-                           : dir.filePath(fileName) + QStringLiteral(".") + format;
-            }
-        }
-    } while (checkExsistFile(initPath));
+        initPath = buildSaveFilePath(format, attempt);
+        if (!checkExsistFile(initPath))
+            break;
+    }
 
     return initPath;
 }
 
 bool Core::checkExsistFile(const QString &path)
 {
-    bool exist = QFile::exists(path);
+    const QFileInfo fi(path);
+    const bool exist = fi.exists() || fi.isSymLink();
 
     if (exist)
         _conf->increaseScrNum();
@@ -558,8 +581,37 @@ void Core::killTempFile()
     _tempFilename.clear();
 }
 
+bool Core::savePixmapToFd(int fd, const QString &format)
+{
+    QFile outFile;
+    if (!outFile.open(fd, QIODevice::WriteOnly, QFileDevice::AutoCloseHandle))
+    {
+        ::close(fd);
+        return false;
+    }
+
+    const int quality = (format == QLatin1String("jpg")) ? _conf->getImageQuality() : -1;
+    bool saved = _pixelMap->save(&outFile, format.toLatin1().constData(), quality);
+    if (saved)
+        saved = outFile.flush();
+    outFile.close();
+    return saved && (outFile.error() == QFileDevice::NoError);
+}
+
+void Core::notifySaved(const QString &fileName)
+{
+    StateNotifyMessage message(tr("Saved"), tr("Saved to ") + fileName);
+
+    message.message = message.message + copyFileNameToCliipboard(fileName);
+    _conf->updateLastSaveDate();
+    sendNotify(message);
+}
+
 bool Core::writeScreen(QString& fileName, QString& format, bool tmpScreen)
 {
+    if (format.isEmpty())
+        format = QLatin1String("png");
+
     // adding extension format
     if (!fileName.contains(QStringLiteral(".") + format))
         fileName.append(QStringLiteral(".") + format);
@@ -577,19 +629,24 @@ bool Core::writeScreen(QString& fileName, QString& format, bool tmpScreen)
     bool saved = false;
     if (!fileName.isEmpty())
     {
-        if (format == QLatin1String("jpg"))
-            saved = _pixelMap->save(fileName,format.toLatin1().constData(), _conf->getImageQuality());
-        else
-            saved = _pixelMap->save(fileName,format.toLatin1().constData(), -1);
+        const QByteArray encodedName = QFile::encodeName(fileName);
+        int fd = -1;
+        do {
+            fd = ::open(encodedName.constData(),
+                        O_WRONLY | O_CREAT | O_TRUNC | O_NOFOLLOW | O_CLOEXEC,
+                        0666);
+        } while (fd == -1 && errno == EINTR);
+
+        if (fd == -1)
+        {
+            qWarning() << "Error opening file" << fileName << ":" << QString::fromLocal8Bit(strerror(errno));
+            return false;
+        }
+
+        saved = savePixmapToFd(fd, format);
 
         if (saved)
-        {
-            StateNotifyMessage message(tr("Saved"), tr("Saved to ") + fileName);
-
-            message.message = message.message + copyFileNameToCliipboard(fileName);
-            _conf->updateLastSaveDate();
-            sendNotify(message);
-        }
+            notifySaved(fileName);
         else
             qWarning() << "Error saving file " << fileName;
     }
@@ -712,8 +769,48 @@ bool Core::noWin()
 void Core::autoSave()
 {
     QString format = _conf->getSaveFormat();
-    QString fileName = getSaveFilePath(format);
-    writeScreen(fileName, format);
+    if (format.isEmpty())
+        format = QLatin1String("png");
+
+    constexpr int kMaxAutoSaveAttempts = 10000;
+    for (int attempt = 0; attempt < kMaxAutoSaveAttempts; ++attempt)
+    {
+        QString fileName = buildSaveFilePath(format, attempt);
+        if (fileName.isEmpty())
+            return;
+
+        const QByteArray encodedName = QFile::encodeName(fileName);
+        int fd = -1;
+        do {
+            fd = ::open(encodedName.constData(),
+                        O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC,
+                        0666);
+        } while (fd == -1 && errno == EINTR);
+
+        if (fd == -1)
+        {
+            if (errno == EEXIST || errno == ELOOP)
+            {
+                _conf->increaseScrNum();
+                continue;
+            }
+            qWarning() << "Error creating autosave file" << fileName << ":" << QString::fromLocal8Bit(strerror(errno));
+            return;
+        }
+
+        if (savePixmapToFd(fd, format))
+        {
+            notifySaved(fileName);
+        }
+        else
+        {
+            ::unlink(encodedName.constData());
+            qWarning() << "Error saving file " << fileName;
+        }
+        return;
+    }
+
+    qWarning() << "Error saving file: exceeded maximum filename collision attempts";
 }
 
 QString Core::getVersionPrintable()
