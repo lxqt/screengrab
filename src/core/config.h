@@ -245,6 +245,8 @@ public:
     void setLastSelection(QRect rect);
 
     static QString getSysLang();
+    static QString sanitizeFormat(const QString &format);
+    static QString sanitizeFilenamePart(const QString &value, const QString &fallback);
 
     ShortcutManager* shortcuts();
 

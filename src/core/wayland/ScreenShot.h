@@ -49,6 +49,7 @@ namespace LXQt {
             ScreenCopyManager *scrnCopyMgr;
             ScreenCopyFrame *frame;
             ScreenFrameBuffer *buffer;
+            wl_shm *mShm;
         };
     }
 }

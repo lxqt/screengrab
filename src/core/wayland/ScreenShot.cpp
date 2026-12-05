@@ -47,7 +47,8 @@ LXQt::Wayland::ScreenShot::ScreenShot(bool drawCursor, QScreen *screen, const QR
     QObject (parent),
     scrnCopyMgr(nullptr),
     frame(nullptr),
-    buffer(nullptr) {
+    buffer(nullptr),
+    mShm(nullptr) {
 
     /** Get the QWaylandDisplay object. We can do everything else from here. */
     QtWaylandClient::QWaylandDisplay *qDisplay = nullptr;
@@ -65,44 +66,12 @@ LXQt::Wayland::ScreenShot::ScreenShot(bool drawCursor, QScreen *screen, const QR
         return;
     }
 
-    wl_shm *shm = nullptr;
-
-
-    // NOTE: If there are persistent issues in detecting wlr_screencopy_manager_interface,
-    // then use a QEventLoop and wait for the QtWaylandClient::QWaylandDisplay::globalAdded
-    // to advertise the wlr_screencopy_manager_interface. The required code is commented out.
-
-    // qDisplay->initialize();
-
-    /*QEventLoop loop;
-
-    QObject::connect(
-        qDisplay, &QtWaylandClient::QWaylandDisplay::globalAdded, [ &loop ] (const QtWaylandClient::QWaylandDisplay::RegistryGlobal& global) {
-            qDebug() << global.interface << "added";
-
-            if ((global.interface == zwlr_screencopy_manager_v1_interface.name) && (scrnCopyMgr == nullptr))
-            {
-                zwlr_screencopy_manager_v1 *wlrScreenCopyMgr = (zwlr_screencopy_manager_v1 *)wl_registry_bind(global.registry, global.id, &zwlr_screencopy_manager_v1_interface, 3);
-
-                if (wlrScreenCopyMgr)
-                {
-                    scrnCopyMgr = new LXQt::Wayland::ScreenCopyManager( wlrScreenCopyMgr );
-                }
-
-                loop.quit();
-            }
-            else if (global.interface == wl_shm_interface.name)
-            {
-                shm = (wl_shm *)wl_registry_bind(global.registry, global.id, &wl_shm_interface, global.version);
-            }
-        }
-    );*/
-
     for (QtWaylandClient::QWaylandDisplay::RegistryGlobal global: qDisplay->globals())
     {
-        if (global.interface == QString::fromUtf8(zwlr_screencopy_manager_v1_interface.name))
+        if (global.interface == QString::fromUtf8(zwlr_screencopy_manager_v1_interface.name) && scrnCopyMgr == nullptr)
         {
-            zwlr_screencopy_manager_v1 *wlrScreenCopyMgr = (zwlr_screencopy_manager_v1 *)wl_registry_bind(global.registry, global.id, &zwlr_screencopy_manager_v1_interface, 3);
+            const uint32_t version = qMin<uint32_t>(global.version, 3);
+            zwlr_screencopy_manager_v1 *wlrScreenCopyMgr = (zwlr_screencopy_manager_v1 *)wl_registry_bind(global.registry, global.id, &zwlr_screencopy_manager_v1_interface, version);
 
             if (wlrScreenCopyMgr)
             {
@@ -110,24 +79,27 @@ LXQt::Wayland::ScreenShot::ScreenShot(bool drawCursor, QScreen *screen, const QR
                 //qDebug() << "Ready";
             }
         }
-        else if (global.interface == QString::fromUtf8(wl_shm_interface.name))
+        else if (global.interface == QString::fromUtf8(wl_shm_interface.name) && mShm == nullptr)
         {
-            shm = (wl_shm *)wl_registry_bind(global.registry, global.id, &wl_shm_interface, global.version);
+            const uint32_t version = qMin<uint32_t>(global.version, static_cast<uint32_t>(wl_shm_interface.version));
+            mShm = (wl_shm *)wl_registry_bind(global.registry, global.id, &wl_shm_interface, version);
         }
     }
 
-    /*if ((scrnCopyMgr == nullptr) || (shm == nullptr))
+    /*if ((scrnCopyMgr == nullptr) || (mShm == nullptr))
     {
         loop.exec();
     }*/
 
-    if (scrnCopyMgr == nullptr || shm == nullptr)
+    if (scrnCopyMgr == nullptr || mShm == nullptr)
     {
         QTimer::singleShot(0, this, [this]() {
             Q_EMIT screenShotReady(QPixmap());
         });
         return;
     }
+
+    wl_shm *shm = mShm;
 
 
     frame = rect.isEmpty() ? scrnCopyMgr->captureOutput(drawCursor, screen)
@@ -187,4 +159,8 @@ LXQt::Wayland::ScreenShot::~ScreenShot() {
     delete frame;
     delete buffer;
     delete scrnCopyMgr;
+    if (mShm) {
+        wl_shm_destroy(mShm);
+        mShm = nullptr;
+    }
 }

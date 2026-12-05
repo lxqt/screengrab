@@ -233,44 +233,70 @@ void Config::setSaveDir(const QString &path)
     setValue(QLatin1String(KEY_SAVEDIR), path);
 }
 
+QString Config::sanitizeFormat(const QString &format)
+{
+    const QString normalized = format.trimmed().toLower();
+    if (_imageFormats.contains(normalized))
+        return normalized;
+    return DEF_SAVE_FORMAT;
+}
+
+QString Config::sanitizeFilenamePart(const QString &value, const QString &fallback)
+{
+    const QString trimmed = value.trimmed();
+    if (trimmed.isEmpty()
+        || trimmed == QLatin1String(".")
+        || trimmed == QLatin1String("..")
+        || trimmed.contains(QLatin1String(".."))
+        || value.contains(QLatin1Char('\0'))
+        || value.contains(QLatin1Char('/'))
+        || value.contains(QLatin1Char('\\')))
+    {
+        return fallback;
+    }
+    return trimmed;
+}
+
 QString Config::getSaveFileName()
 {
-    return value(QLatin1String(KEY_SAVENAME)).toString();
+    return sanitizeFilenamePart(value(QLatin1String(KEY_SAVENAME)).toString(), DEF_SAVE_NAME);
 }
 
 void Config::setSaveFileName(const QString &fileName)
 {
-    setValue(QLatin1String(KEY_SAVENAME), fileName);
+    setValue(QLatin1String(KEY_SAVENAME), sanitizeFilenamePart(fileName, DEF_SAVE_NAME));
 }
 
 QString Config::getSaveFormat()
 {
-    return value(QLatin1String(KEY_SAVEFORMAT)).toString().toLower();
+    return sanitizeFormat(value(QLatin1String(KEY_SAVEFORMAT)).toString());
 }
 
 void Config::setSaveFormat(const QString &format)
 {
-    setValue(QLatin1String(KEY_SAVEFORMAT), format);
+    setValue(QLatin1String(KEY_SAVEFORMAT), sanitizeFormat(format));
 }
 
 quint8 Config::getDelay()
 {
-    return value(QLatin1String(KEY_DELAY)).toInt();
+    return static_cast<quint8>(qBound(0, value(QLatin1String(KEY_DELAY)).toInt(), 90));
 }
 
 void Config::setDelay(quint8 sec)
 {
-    setValue(QLatin1String(KEY_DELAY), sec);
+    setValue(QLatin1String(KEY_DELAY), qBound<int>(0, sec, 90));
 }
 
 int Config::getDefScreenshotType()
 {
-    return (value(QLatin1String(KEY_SCREENSHOT_TYPE_DEF)).toInt());
+    const int type = value(QLatin1String(KEY_SCREENSHOT_TYPE_DEF)).toInt();
+    return (type >= Core::FullScreen && type <= Core::PreviousSelection) ? type : Core::FullScreen;
 }
 
 void Config::setDefScreenshotType(const int type)
 {
-    setValue(QLatin1String(KEY_SCREENSHOT_TYPE_DEF), type);
+    const int safeType = (type >= Core::FullScreen && type <= Core::PreviousSelection) ? type : Core::FullScreen;
+    setValue(QLatin1String(KEY_SCREENSHOT_TYPE_DEF), safeType);
 }
 
 QString Config::getScreen()
@@ -285,12 +311,12 @@ void Config::setScreen(const QString &screen)
 
 quint8 Config::getAutoCopyFilenameOnSaving()
 {
-    return value(QLatin1String(KEY_FILENAME_TO_CLB)).toInt();
+    return static_cast<quint8>(qBound(0, value(QLatin1String(KEY_FILENAME_TO_CLB)).toInt(), 2));
 }
 
 void Config::setAutoCopyFilenameOnSaving(quint8 val)
 {
-    setValue(QLatin1String(KEY_FILENAME_TO_CLB), val);
+    setValue(QLatin1String(KEY_FILENAME_TO_CLB), qBound<int>(0, val, 2));
 }
 
 bool Config::getAllowMultipleInstance()
@@ -325,24 +351,25 @@ void Config::showNotification(bool show)
 
 quint8 Config::getNotificationTimeout()
 {
-    return qMax(1, value(QLatin1String(KEY_TIME_NOTIFY)).toInt());
+    return static_cast<quint8>(qBound(1, value(QLatin1String(KEY_TIME_NOTIFY)).toInt(), 60));
 }
 
 void Config::setNotificationTimeout(int sec)
 {
-    setValue(QLatin1String(KEY_TIME_NOTIFY), sec);
+    setValue(QLatin1String(KEY_TIME_NOTIFY), qBound(1, sec, 60));
 }
 
 QSize Config::getRestoredWndSize()
 {
-    QSize wndSize(value(QLatin1String(KEY_WND_WIDTH)).toInt(), value(QLatin1String(KEY_WND_HEIGHT)).toInt());
+    QSize wndSize(qBound(100, value(QLatin1String(KEY_WND_WIDTH)).toInt(), 16384),
+                  qBound(100, value(QLatin1String(KEY_WND_HEIGHT)).toInt(), 16384));
     return wndSize;
 }
 
 void Config::setRestoredWndSize(int w, int h)
 {
-    setValue(QLatin1String(KEY_WND_WIDTH), w);
-    setValue(QLatin1String(KEY_WND_HEIGHT), h);
+    setValue(QLatin1String(KEY_WND_WIDTH), qBound(100, w, 16384));
+    setValue(QLatin1String(KEY_WND_HEIGHT), qBound(100, h, 16384));
 }
 
 bool Config::getDateTimeInFilename()
@@ -367,12 +394,12 @@ void Config::setAutoSave(bool val)
 
 quint8 Config::getImageQuality()
 {
-    return value(QLatin1String(KEY_IMG_QUALITY)).toInt();
+    return static_cast<quint8>(qBound(0, value(QLatin1String(KEY_IMG_QUALITY)).toInt(), 100));
 }
 
 void Config::setImageQuality(quint8 qualuty)
 {
-    setValue(QLatin1String(KEY_IMG_QUALITY), qualuty);
+    setValue(QLatin1String(KEY_IMG_QUALITY), qBound<int>(0, qualuty, 100));
 }
 
 bool Config::getAutoSaveFirst()
@@ -387,12 +414,12 @@ void Config::setAutoSaveFirst(bool val)
 
 QString Config::getDateTimeTpl()
 {
-    return value(QLatin1String(KEY_DATETIME_TPL)).toString();
+    return sanitizeFilenamePart(value(QLatin1String(KEY_DATETIME_TPL)).toString(), DEF_DATETIME_TPL);
 }
 
 void Config::setDateTimeTpl(const QString &tpl)
 {
-    setValue(QLatin1String(KEY_DATETIME_TPL), tpl);
+    setValue(QLatin1String(KEY_DATETIME_TPL), sanitizeFilenamePart(tpl, DEF_DATETIME_TPL));
 }
 
 bool Config::getZoomAroundMouse()
@@ -469,29 +496,29 @@ void Config::loadSettings()
 {
     _settings->beginGroup(QStringLiteral("Base"));
     setSaveDir(_settings->value(QLatin1String(KEY_SAVEDIR), getDirNameDefault()).toString() );
-    setSaveFileName(_settings->value(QLatin1String(KEY_SAVENAME),DEF_SAVE_NAME).toString());
+    setSaveFileName(_settings->value(QLatin1String(KEY_SAVENAME), DEF_SAVE_NAME).toString());
     setSaveFormat(_settings->value(QLatin1String(KEY_SAVEFORMAT), DEF_SAVE_FORMAT).toString());
-    setDelay(_settings->value(QLatin1String(KEY_DELAY), DEF_DELAY).toInt());
+    setDelay(static_cast<quint8>(qBound(0, _settings->value(QLatin1String(KEY_DELAY), DEF_DELAY).toInt(), 90)));
     setDefScreenshotType(screenshotTypeFromString(_settings->value(QLatin1String(KEY_SCREENSHOT_TYPE_DEF)).toString()));
     setScreen(_settings->value(QLatin1String(KEY_SCREEN)).toString());
-    setAutoCopyFilenameOnSaving(_settings->value(QLatin1String(KEY_FILENAME_TO_CLB), DEF_FILENAME_TO_CLB).toInt());
+    setAutoCopyFilenameOnSaving(static_cast<quint8>(qBound(0, _settings->value(QLatin1String(KEY_FILENAME_TO_CLB), DEF_FILENAME_TO_CLB).toInt(), 2)));
     setDateTimeInFilename(_settings->value(QLatin1String(KEY_FILENAMEDATE), DEF_DATETIME_FILENAME).toBool());
     setDateTimeTpl(_settings->value(QLatin1String(KEY_DATETIME_TPL), DEF_DATETIME_TPL).toString());
     setAutoSave(_settings->value(QLatin1String(KEY_AUTOSAVE), DEF_AUTO_SAVE).toBool());
     setAutoSaveFirst(_settings->value(QLatin1String(KEY_AUTOSAVE_FIRST), DEF_AUTO_SAVE_FIRST).toBool());
     setNoDecoration(_settings->value(QLatin1String(KEY_NODECOR), DEF_X11_NODECOR).toBool());
-    setImageQuality(_settings->value(QLatin1String(KEY_IMG_QUALITY), DEF_IMG_QUALITY).toInt());
+    setImageQuality(static_cast<quint8>(qBound(0, _settings->value(QLatin1String(KEY_IMG_QUALITY), DEF_IMG_QUALITY).toInt(), 100)));
     setIncludeCursor(_settings->value(QLatin1String(KEY_INCLUDE_CURSOR), DEF_INCLUDE_CURSOR).toBool());
     _settings->endGroup();
 
     _settings->beginGroup(QStringLiteral("Display"));
     showNotification(_settings->value(QLatin1String(KEY_NOTIFY), DEF_HAS_NOTIFICATION).toBool());
-    setNotificationTimeout(qMax(1, _settings->value(QLatin1String(KEY_TIME_NOTIFY), DEF_NOTIFICATION_TIMEOUT).toInt()));
+    setNotificationTimeout(qBound(1, _settings->value(QLatin1String(KEY_TIME_NOTIFY), DEF_NOTIFICATION_TIMEOUT).toInt(), 60));
     setZoomAroundMouse(_settings->value(QLatin1String(KEY_ZOOMBOX), DEF_ZOOM_AROUND_MOUSE).toBool());
     setLastSelection(_settings->value(QLatin1String(KEY_LAST_SELECTION)).toRect());
     // TODO - make set windows size without hardcode values
-    setRestoredWndSize(_settings->value(QLatin1String(KEY_WND_WIDTH), DEF_WND_WIDTH).toInt(),
-                       _settings->value(QLatin1String(KEY_WND_HEIGHT), DEF_WND_HEIGHT).toInt());
+    setRestoredWndSize(qBound(100, _settings->value(QLatin1String(KEY_WND_WIDTH), DEF_WND_WIDTH).toInt(), 16384),
+                       qBound(100, _settings->value(QLatin1String(KEY_WND_HEIGHT), DEF_WND_HEIGHT).toInt(), 16384));
     setShowTrayIcon(_settings->value(QLatin1String(KEY_SHOW_TRAY), DEF_SHOW_TRAY).toBool());
     _settings->endGroup();
 

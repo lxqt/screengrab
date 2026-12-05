@@ -90,7 +90,12 @@ void RegionSelect::sharedInit()
 
     auto screen = QGuiApplication::screenAt(QCursor::pos());
     if (screen == nullptr)
-        screen = QGuiApplication::screens().at(0);
+    {
+        const auto screens = QGuiApplication::screens();
+        if (screens.isEmpty())
+            return;
+        screen = screens.at(0);
+    }
 
     _sizeDesktop = screen->virtualSize();
     resize(_sizeDesktop);
@@ -190,7 +195,7 @@ void RegionSelect::mouseReleaseEvent(QMouseEvent* event)
 
 void RegionSelect::mouseDoubleClickEvent(QMouseEvent* event)
 {
-    if (event->button() != Qt::LeftButton)
+    if (event->button() != Qt::LeftButton || !hasValidSelection())
         return;
 
     Q_EMIT processDone(true);
@@ -219,7 +224,10 @@ void RegionSelect::keyPressEvent(QKeyEvent* event)
     else if (event->key() == Qt::Key_Space)
         selectFit();
     else if (event->key() == Qt::Key_Enter || event->key() == Qt::Key_Return)
-        Q_EMIT processDone(true);
+    {
+        if (hasValidSelection())
+            Q_EMIT processDone(true);
+    }
     else
         event->ignore();
 }
@@ -347,6 +355,9 @@ void RegionSelect::selectFit()
     if (QGuiApplication::platformName() == QStringLiteral("wayland"))
         return; // not for Wayland, where the area screenshot is taken directly
 
+    if (!hasValidSelection())
+        return;
+
     if (_fittedSelection)
     {
         if (_fitRectangles.isEmpty())
@@ -359,6 +370,9 @@ void RegionSelect::selectFit()
         _currentFit = 1;
         _fittedSelection = true;
     }
+
+    if (_currentFit < 0 || _currentFit >= _fitRectangles.size())
+        return;
 
     // fitting is done in terms of the pixmap coordinates but we want the widget rectangle
     _selectRect = widgetRect(_fitRectangles[_currentFit]);
@@ -403,9 +417,11 @@ void RegionSelect::findFit()
 
 void RegionSelect::fitBorder(const QRect &boundRect, enum Side side, int &border)
 {
-    if (!boundRect.isValid())
+    if (!boundRect.isValid() || boundRect.width() < 4 || boundRect.height() < 4)
         return;
     const QImage boundImage = _desktopPixmapClr.copy(boundRect).toImage();
+    if (boundImage.isNull() || boundImage.width() < 4 || boundImage.height() < 4)
+        return;
 
     // Set the relative coordinates of a box vertex and a vector along the box side
     QPoint startPoint;
@@ -453,6 +469,9 @@ void RegionSelect::fitBorder(const QRect &boundRect, enum Side side, int &border
         normalDepth = qMin(normalDepth/2 - 1, fitRectDepth);
     else
         normalDepth = qMin(normalDepth/2 - 1, fitRectDepth + fitRectExpand);
+
+    if (directionLength < 2 || normalDepth < 2)
+        return;
 
     QList<int> gradient = QList<int>(normalDepth, 0);
     QList<int> preR = QList<int>(normalDepth + 1, 0);
@@ -504,19 +523,40 @@ void RegionSelect::fitBorder(const QRect &boundRect, enum Side side, int &border
         border = startPoint.x();
 }
 
+bool RegionSelect::hasValidSelection() const
+{
+    if (_selectRect.isNull() || _selectRect.isEmpty())
+        return false;
+
+    const QRect rect = _selectRect.toRect();
+    return rect.isValid() && !rect.isEmpty();
+}
+
 QPixmap RegionSelect::getSelection() const
 {
-    QPixmap sel = _desktopPixmapClr.copy(pixmapRect(_selectRect).toRect());
-    return sel;
+    if (!hasValidSelection() || _desktopPixmapClr.isNull())
+        return QPixmap();
+
+    const QRect selRect = pixmapRect(_selectRect).toRect();
+    if (selRect.isEmpty())
+        return QPixmap();
+
+    return _desktopPixmapClr.copy(selRect);
 }
 
 QRect RegionSelect::getSelectionRect() const
 {
+    if (!hasValidSelection())
+        return QRect();
+
     // NOTE: "QRectF::toRect()" gives a QRect that does not include the right and bottom edges.
     // Therefore, we need to grow it by one pixel to the right and bottom.
     QRect res = _selectRect.toRect().marginsAdded(QMargins(0 , 0, 1, 1));
 
     QScreen *scr = _selectedScreen == nullptr ? qApp->primaryScreen() : _selectedScreen;
+    if (scr == nullptr)
+        return QRect();
+
     return res.intersected(QRect(QPoint(0, 0), scr->size()));
 }
 

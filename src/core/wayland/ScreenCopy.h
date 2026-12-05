@@ -96,7 +96,7 @@ class LXQt::Wayland::ScreenCopyManager : public QObject {
         struct wl_buffer *createShmBuffer( FrameBufferInfo, void ** );
 
         /** Raw zwlr_screencopy_manager_v1 pointer */
-        struct zwlr_screencopy_manager_v1 *mObj;
+        struct zwlr_screencopy_manager_v1 *mObj = nullptr;
 };
 
 class LXQt::Wayland::ScreenCopyFrame : public QObject {
@@ -138,7 +138,7 @@ class LXQt::Wayland::ScreenCopyFrame : public QObject {
 
         static const struct zwlr_screencopy_frame_v1_listener mListener;
 
-        zwlr_screencopy_frame_v1 *mObj;
+        zwlr_screencopy_frame_v1 *mObj = nullptr;
 
         bool mIsSetup           = false;
         bool mBufferDonePending = false;

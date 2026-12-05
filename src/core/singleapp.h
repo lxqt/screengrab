@@ -20,14 +20,15 @@
 #define SINGLEAPP_H
 
 #include <QApplication>
-#include <QSharedMemory>
 #include <QLocalServer>
+#include <QString>
 
 class SingleApp : public QApplication
 {
     Q_OBJECT
 public:
     SingleApp(int &argc, char *argv[], const QString &keyString);
+    ~SingleApp() override;
     void init();
 
     bool isRunning();
@@ -42,7 +43,8 @@ Q_SIGNALS:
 private:
     bool running;
     QString uniqueKey;
-    QSharedMemory sharedMemory;
+    QString socketPath;
+    QString lockPath;
     QLocalServer *localServer;
 
     static const int timeout = 1000;

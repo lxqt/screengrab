@@ -165,7 +165,8 @@ void Core::coreQuit()
 
 void Core::newScreenshot()
 {
-    _wnd->hideToShot();
+    if (_wnd)
+        _wnd->hideToShot();
 
     if (_conf->getDelay() == 0)
         QTimer::singleShot(200, this, SLOT(screenShot()));
@@ -187,6 +188,8 @@ void Core::newScreenshot()
 
 void Core::getFullScreenPixmap(QScreen* screen)
 {
+    if (!screen)
+        return;
     const auto siblings = screen->virtualSiblings();
     if (siblings.size() == 1)
         *_pixelMap = screen->grabWindow(0); // 0 for the entire screen
@@ -206,7 +209,7 @@ void Core::screenShot(bool first, bool delayed)
 {
     // WARNING: With a modal dialog, the mouse and keyboard can be blocked
     // when an area screenshot is taken (e.g., by a global shortcut).
-    if (!_wnd->findChildren<QDialog*>().isEmpty()
+    if (_wnd && !_wnd->findChildren<QDialog*>().isEmpty()
         && (_conf->getDefScreenshotType() == Core::Area
             || _conf->getDefScreenshotType() == Core::PreviousSelection))
     {
@@ -235,12 +238,17 @@ void Core::screenShot(bool first, bool delayed)
     {
         auto screen = QGuiApplication::screenAt(QCursor::pos());
         if (screen == nullptr)
-            screen = QGuiApplication::screens().at(0);
+        {
+            const auto screens = QGuiApplication::screens();
+            if (!screens.isEmpty())
+                screen = screens.at(0);
+        }
         getFullScreenPixmap(screen);
         grabCursor(0, 0);
 
         checkAutoSave();
-        _wnd->updatePixmap(_pixelMap);
+        if (_wnd)
+            _wnd->updatePixmap(_pixelMap);
         showScreenshot();
         break;
     }
@@ -248,7 +256,8 @@ void Core::screenShot(bool first, bool delayed)
     {
         getActiveWindow();
         checkAutoSave();
-        _wnd->updatePixmap(_pixelMap);
+        if (_wnd)
+            _wnd->updatePixmap(_pixelMap);
         showScreenshot();
         break;
     }
@@ -266,7 +275,8 @@ void Core::screenShot(bool first, bool delayed)
     }
     default:
         getFullScreenPixmap(QGuiApplication::primaryScreen());
-        _wnd->updatePixmap(_pixelMap);
+        if (_wnd)
+            _wnd->updatePixmap(_pixelMap);
         showScreenshot();
         break;
     }
@@ -281,16 +291,17 @@ void Core::waylandScreenShot(bool delayed)
     switch(_conf->getDefScreenshotType())
     {
     case Core::Area:
-        _selector = new RegionSelect(_conf, _wnd->selectedScreen());
+        _selector = new RegionSelect(_conf, _wnd ? _wnd->selectedScreen() : nullptr);
         [[fallthrough]];
     case Core::PreviousSelection:
     {
         if (_selector == nullptr)
-            _selector = new RegionSelect(_conf, _lastSelectedArea, _wnd->selectedScreen());
+            _selector = new RegionSelect(_conf, _lastSelectedArea, _wnd ? _wnd->selectedScreen() : nullptr);
         connect(_selector, &RegionSelect::processDone, this, [this, delayed](bool grabbed) {
             if (!grabbed)
             {
-                _wnd->restoreFromShot();
+                if (_wnd)
+                    _wnd->restoreFromShot();
                 _selector->deleteLater();
                 _selector = nullptr;
                 return;
@@ -306,7 +317,7 @@ void Core::waylandScreenShot(bool delayed)
     default: // for now, we can take only a fullscreen shot
     {
         auto ws = new LXQt::Wayland::ScreenShot(_conf->getIncludeCursor(),
-                                                _wnd->selectedScreen(),
+                                                _wnd ? _wnd->selectedScreen() : nullptr,
                                                 QRect(),
                                                 this);
         connect(ws, &LXQt::Wayland::ScreenShot::screenShotReady, this,
@@ -315,7 +326,8 @@ void Core::waylandScreenShot(bool delayed)
             {
                 *_pixelMap = pixmap;
                 checkAutoSave();
-                _wnd->updatePixmap(_pixelMap);
+                if (_wnd)
+                    _wnd->updatePixmap(_pixelMap);
             }
             showScreenshot();
             ws->deleteLater();
@@ -330,7 +342,7 @@ void Core::takeWaylandAreaScreenshot(bool checkCursor)
     if (_selector == nullptr)
         return;
     auto ws = new LXQt::Wayland::ScreenShot(checkCursor ? _conf->getIncludeCursor() : false,
-                                            _wnd->selectedScreen(),
+                                            _wnd ? _wnd->selectedScreen() : nullptr,
                                             _selector->getSelectionRect(),
                                             this);
     connect(ws, &LXQt::Wayland::ScreenShot::screenShotReady, this,
@@ -339,7 +351,8 @@ void Core::takeWaylandAreaScreenshot(bool checkCursor)
         {
             *_pixelMap = pixmap;
             checkAutoSave();
-            _wnd->updatePixmap(_pixelMap);
+            if (_wnd)
+                _wnd->updatePixmap(_pixelMap);
         }
         showScreenshot();
         _lastSelectedArea = _selector->getSelectionRect();
@@ -356,6 +369,8 @@ void Core::showScreenshot()
         QTimer::singleShot(0, this, &Core::coreQuit);
         return;
     }
+    if (!_wnd)
+        return;
     _wnd->resize(_conf->getRestoredWndSize()); // before showing, to center the window on X11
     _wnd->restoreFromShot();
     if (runAsMinimized())
@@ -390,7 +405,12 @@ void Core::getActiveWindow() // called only with window screenshots
 {
     auto screen = QGuiApplication::screenAt(QCursor::pos());
     if (screen == nullptr)
-        screen = QGuiApplication::screens().at(0);
+    {
+        const auto screens = QGuiApplication::screens();
+        if (screens.isEmpty())
+            return;
+        screen = screens.at(0);
+    }
 
     WId wnd = KX11Extras::activeWindow();
 
@@ -510,10 +530,10 @@ bool Core::checkExsistFile(const QString &path)
 
 QString Core::getDateTimeFileName()
 {
-    QString dateFormat = _conf->getDateTimeTpl();
-    if (dateFormat.isEmpty())
-        dateFormat = QStringLiteral("yyyy-MM-dd-hh:mm:ss");
-    QString currentDateTime = QDateTime::currentDateTime().toString(dateFormat);
+    QString dateFormat = Config::sanitizeFilenamePart(_conf->getDateTimeTpl(), DEF_DATETIME_TPL);
+    QString currentDateTime = Config::sanitizeFilenamePart(
+        QDateTime::currentDateTime().toString(dateFormat),
+        QDateTime::currentDateTime().toString(DEF_DATETIME_TPL));
 
     if (currentDateTime == _conf->getLastSaveDate().toString(dateFormat) && _conf->getScrNum() != 0)
         currentDateTime += QStringLiteral("-") + _conf->getScrNumStr();
@@ -752,7 +772,8 @@ void Core::regionGrabbed(bool grabbed)
         checkAutoSave();
     }
 
-    _wnd->updatePixmap(_pixelMap);
+    if (_wnd)
+        _wnd->updatePixmap(_pixelMap);
     showScreenshot();
 
     // The selector should be closed only after it is hidden; otherwise, with the "-m"
