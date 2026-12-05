@@ -86,6 +86,7 @@ private:
     void selectFit();
     void findFit();
     void fitBorder(const QRect &boundRect, enum Side side, int &border);
+    bool hasValidSelection() const;
 
     QRectF pixmapRect(const QRectF &widgetRect) const;
     QRectF widgetRect(const QRectF &pixmapRect) const;

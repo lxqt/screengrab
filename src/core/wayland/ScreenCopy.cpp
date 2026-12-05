@@ -211,11 +211,18 @@ LXQt::Wayland::ScreenCopyManager::ScreenCopyManager( struct zwlr_screencopy_mana
 
 
 LXQt::Wayland::ScreenCopyManager::~ScreenCopyManager() {
-    zwlr_screencopy_manager_v1_destroy( mObj );
+    if ( mObj ) {
+        zwlr_screencopy_manager_v1_destroy( mObj );
+        mObj = nullptr;
+    }
 }
 
 
 LXQt::Wayland::ScreenCopyFrame *LXQt::Wayland::ScreenCopyManager::captureOutput( bool drawCursor, QScreen *screen ) {
+    if ( !mObj ) {
+        return nullptr;
+    }
+
     wl_output *output = getWlOutputFromQScreen( screen );
 
     if ( !output ) {
@@ -223,12 +230,19 @@ LXQt::Wayland::ScreenCopyFrame *LXQt::Wayland::ScreenCopyManager::captureOutput(
     }
 
     struct zwlr_screencopy_frame_v1 *frame = zwlr_screencopy_manager_v1_capture_output( mObj, ( drawCursor ? 1 : 0 ), output );
+    if ( !frame ) {
+        return nullptr;
+    }
 
     return new ScreenCopyFrame( frame );
 }
 
 
 LXQt::Wayland::ScreenCopyFrame *LXQt::Wayland::ScreenCopyManager::captureOutputRegion( bool drawCursor, QScreen *screen, QRect rect ) {
+    if ( !mObj ) {
+        return nullptr;
+    }
+
     wl_output *output = getWlOutputFromQScreen( screen );
 
     if ( !output ) {
@@ -238,6 +252,9 @@ LXQt::Wayland::ScreenCopyFrame *LXQt::Wayland::ScreenCopyManager::captureOutputR
     struct zwlr_screencopy_frame_v1 *frame = zwlr_screencopy_manager_v1_capture_output_region(
         mObj, ( drawCursor ? 1 : 0 ), output, rect.x(), rect.y(), rect.width(), rect.height()
     );
+    if ( !frame ) {
+        return nullptr;
+    }
 
     return new ScreenCopyFrame( frame );
 }
@@ -251,14 +268,17 @@ zwlr_screencopy_manager_v1 *LXQt::Wayland::ScreenCopyManager::get() {
 LXQt::Wayland::ScreenCopyFrame::ScreenCopyFrame( zwlr_screencopy_frame_v1 *frame ) {
     mObj = frame;
 
-    if ( wl_proxy_get_listener( (wl_proxy *)mObj ) != &mListener ) {
+    if ( mObj && wl_proxy_get_listener( (wl_proxy *)mObj ) != &mListener ) {
         zwlr_screencopy_frame_v1_add_listener( mObj, &mListener, this );
     }
 }
 
 
 LXQt::Wayland::ScreenCopyFrame::~ScreenCopyFrame() {
-    zwlr_screencopy_frame_v1_destroy( mObj );
+    if ( mObj ) {
+        zwlr_screencopy_frame_v1_destroy( mObj );
+        mObj = nullptr;
+    }
 }
 
 
@@ -295,6 +315,10 @@ void LXQt::Wayland::ScreenCopyFrame::copy() {
         return;
     }
 
+    if ( mObj == nullptr ) {
+        return;
+    }
+
     zwlr_screencopy_frame_v1_copy( mObj, mBuffer->buffer );
 }
 
@@ -302,6 +326,10 @@ void LXQt::Wayland::ScreenCopyFrame::copy() {
 void LXQt::Wayland::ScreenCopyFrame::copyWithDamage() {
     if ( mBuffer->buffer == nullptr ) {
         qWarning() << "Failed to create buffer with format" << mBuffer->info.format;
+        return;
+    }
+
+    if ( mObj == nullptr ) {
         return;
     }
 
@@ -343,8 +371,10 @@ void LXQt::Wayland::ScreenCopyFrame::handleFailed( void *data, struct zwlr_scree
     ScreenCopyFrame *scrnFrame = reinterpret_cast<ScreenCopyFrame *>( data );
     emit scrnFrame->failed();
 
-    zwlr_screencopy_frame_v1_destroy( scrnFrame->mObj );
-    scrnFrame->mObj = nullptr;
+    if ( scrnFrame->mObj ) {
+        zwlr_screencopy_frame_v1_destroy( scrnFrame->mObj );
+        scrnFrame->mObj = nullptr;
+    }
 
     emit scrnFrame->ready( nullptr );
 }

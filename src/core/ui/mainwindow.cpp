@@ -573,9 +573,22 @@ void MainWindow::hideToShot()
 
 void MainWindow::showWindow(const QString& str)
 {
-    // get char of type screen (last) form received string
-    QString typeNum = str[str.size() - 1];
-    int type = typeNum.toInt();
+    if (str.isEmpty())
+        return;
+
+    const QString trimmed = str.trimmed();
+    const QString prefix = QStringLiteral("screengrab --type=");
+    if (!trimmed.startsWith(prefix))
+        return;
+
+    const QString typeStr = trimmed.mid(prefix.size());
+    if (typeStr.size() != 1)
+        return;
+
+    bool ok = false;
+    const int type = typeStr.toInt(&ok);
+    if (!ok || type < 0 || type >= 4)
+        return;
 
     // change screenshot type in config & on main window
     if (QGuiApplication::platformName() == QStringLiteral("wayland"))
