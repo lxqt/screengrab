@@ -617,7 +617,7 @@ es pot fer més gran per ajustar-se a les vores exteriors</translation>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="472"/>
         <source>Minimize to tray when closing</source>
-        <translation>Minimitza a la safata quan s&apos;està tancant</translation>
+        <translation>Minimitza a la safata quan es tanqui</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="511"/>
