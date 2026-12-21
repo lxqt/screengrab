@@ -102,43 +102,43 @@
 <context>
     <name>ConfigDialog</name>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="190"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="191"/>
         <source>Directory %1 does not exist. Do you want to create it?</source>
         <translation>התיקייה %1 אינה קיימת. ליצור אותה?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="191"/>
-        <location filename="../src/core/ui/configwidget.cpp" line="280"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="282"/>
         <source>Warning</source>
         <translation>אזהרה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="268"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="270"/>
         <source>Select directory</source>
         <translation>נא לבחור תיקייה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="279"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="281"/>
         <source>Do you want to reset the settings to the defaults?</source>
         <translation>לאפס את ההגדרות לבררת המחדל?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="313"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="315"/>
         <source>Example: </source>
         <translation>דוגמה: </translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="354"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="356"/>
         <source>This key is already used in ScreenGrab! Please select another.</source>
         <translation>מקש זה כבר נמצא בשימוש של ידי ScreenGrab! נא לבחור אחד אחר.</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="372"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="374"/>
         <source>This key is not supported on your system!</source>
         <translation>המערכת שלך אינה תומכת במפתח זה!</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="392"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="394"/>
         <source>Error</source>
         <translation>שגיאה</translation>
     </message>
@@ -229,25 +229,25 @@
         <translation>סוג צילום המסך</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="85"/>
-        <location filename="../src/core/ui/mainwindow.cpp" line="115"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="86"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="116"/>
         <source>Full screen</source>
         <translation>מסך מלא</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="116"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="117"/>
         <source>Window</source>
         <translation>חלון</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="86"/>
-        <location filename="../src/core/ui/mainwindow.cpp" line="117"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="87"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="118"/>
         <source>Screen area</source>
         <translation>אזור במסך</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="87"/>
-        <location filename="../src/core/ui/mainwindow.cpp" line="118"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="88"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="119"/>
         <source>Last selected area</source>
         <translation>האזור האחרון שנבחר</translation>
     </message>
@@ -292,63 +292,63 @@
         <translation>סרגל כלים</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="44"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="45"/>
         <source>New</source>
         <translation>חדש</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="45"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="46"/>
         <source>Save</source>
         <translation>שמירה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="46"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="47"/>
         <source>Copy</source>
         <translation>העתקה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="47"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="48"/>
         <source>Options</source>
         <translation>אפשרויות</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="48"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="49"/>
         <source>About</source>
         <translation>על אודות</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="49"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="50"/>
         <source>Quit</source>
         <translation>יציאה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="367"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="368"/>
         <source>Screenshot </source>
         <translation>צילום מסך </translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="371"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="372"/>
         <source>Double click to open screenshot in external default image viewer</source>
         <translation>יש ללחוץ לחיצה כפולה כדי לפתוח צילום מסך במציג תמונות חיצוני כבררת מחדל</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="380"/>
-        <location filename="../src/core/ui/mainwindow.cpp" line="549"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="381"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="550"/>
         <source>Hide</source>
         <translation>הסתרה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="556"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="557"/>
         <source>Show</source>
         <translation>הצגה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="625"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="640"/>
         <source>%1 Files</source>
         <translation>קובצי %1</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="647"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="662"/>
         <source>Save As...</source>
         <translation>שמירה בשם…</translation>
     </message>
@@ -413,7 +413,7 @@ to take a screenshot.</source>
     <name>configwidget</name>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="26"/>
-        <location filename="../src/core/ui/configwidget.ui" line="536"/>
+        <location filename="../src/core/ui/configwidget.ui" line="546"/>
         <source>Options</source>
         <translation>אפשרויות</translation>
     </message>
@@ -549,113 +549,123 @@ to take a screenshot.</source>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="345"/>
+        <source>Bring ScreenGrab window to the front after capturing a screenshot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="348"/>
+        <source>Bring window to front after capture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="355"/>
         <source>Allow run multiplies copy of ScreenGrab</source>
         <translation>לאפשר להריץ מספר עותקים של ScreenGrab</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="348"/>
+        <location filename="../src/core/ui/configwidget.ui" line="358"/>
         <source>Allow multiple instances of ScreenGrab</source>
         <translation>לאפשר מספר עותקים של ScreenGrab</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="355"/>
+        <location filename="../src/core/ui/configwidget.ui" line="365"/>
         <source>Open in external viewer on double click</source>
         <translation>פתיחה במציג חיצוני בלחיצה כפולה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="358"/>
+        <location filename="../src/core/ui/configwidget.ui" line="368"/>
         <source>Enable external viewer</source>
         <translation>הפעלת מציג חיצוני</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="365"/>
+        <location filename="../src/core/ui/configwidget.ui" line="375"/>
         <source>If this is unchecked, the selected area
 might become larger to fit to outer edges</source>
         <translation>אם אפשרות זו לא מסומנת, השטח הנבחר
 עשוי לגדול כדי ללכוד את המסגרת החיצונית</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="369"/>
+        <location filename="../src/core/ui/configwidget.ui" line="379"/>
         <source>Fit to edges inside selected area by right clicking</source>
         <translation>הצמדה למסגרת בתוך השטח הנבחר על ידי לחיצה ימנית</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="376"/>
+        <location filename="../src/core/ui/configwidget.ui" line="386"/>
         <source>With multiple screens</source>
         <translation>עם מגוון מסכים</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="379"/>
+        <location filename="../src/core/ui/configwidget.ui" line="389"/>
         <source>Remember last selected screen in next session</source>
         <translation>לזכור את המסך האחרון שנבחר בהפעלה הבאה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="386"/>
+        <location filename="../src/core/ui/configwidget.ui" line="396"/>
         <source>Notify on saving and copying</source>
         <translation>להודיע בעת שמירה והעתקה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="395"/>
+        <location filename="../src/core/ui/configwidget.ui" line="405"/>
         <source>Duration:</source>
         <translation>משך:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="462"/>
+        <location filename="../src/core/ui/configwidget.ui" line="472"/>
         <source>Show ScreenGrab in the system tray</source>
         <translation>הצגת ScreenGrab במגש המערכת</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="402"/>
+        <location filename="../src/core/ui/configwidget.ui" line="412"/>
         <source> sec</source>
         <translation> שניות</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="469"/>
+        <location filename="../src/core/ui/configwidget.ui" line="479"/>
         <source>Minimize to tray on click close button</source>
         <translation>מזעור למגש עם לחיצה על כפתור הסגירה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="472"/>
+        <location filename="../src/core/ui/configwidget.ui" line="482"/>
         <source>Minimize to tray when closing</source>
         <translation>מזעור למגש בעת סגירה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="511"/>
+        <location filename="../src/core/ui/configwidget.ui" line="521"/>
         <source>Action</source>
         <translation>פעולה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="516"/>
+        <location filename="../src/core/ui/configwidget.ui" line="526"/>
         <source>Shortcut</source>
         <translation>קיצור דרך</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="521"/>
+        <location filename="../src/core/ui/configwidget.ui" line="531"/>
         <source>New screen</source>
         <translation>מסך חדש</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="526"/>
+        <location filename="../src/core/ui/configwidget.ui" line="536"/>
         <source>Save screen</source>
         <translation>שמירת המסך</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="531"/>
+        <location filename="../src/core/ui/configwidget.ui" line="541"/>
         <source>Copy screen</source>
         <translation>העתקת המסך</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="541"/>
+        <location filename="../src/core/ui/configwidget.ui" line="551"/>
         <source>Quit</source>
         <translation>יציאה</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="551"/>
+        <location filename="../src/core/ui/configwidget.ui" line="561"/>
         <source>Selected shortcut:</source>
         <translation>קיצורי דרך נבחרים:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="558"/>
+        <location filename="../src/core/ui/configwidget.ui" line="568"/>
         <source>Not defined</source>
         <translation>לא מוגדר</translation>
     </message>

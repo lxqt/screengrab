@@ -340,6 +340,16 @@
           </layout>
          </item>
          <item>
+          <widget class="QCheckBox" name="checkBringToFront">
+           <property name="toolTip">
+            <string>Bring ScreenGrab window to the front after capturing a screenshot</string>
+           </property>
+           <property name="text">
+            <string>Bring window to front after capture</string>
+           </property>
+          </widget>
+         </item>
+         <item>
           <widget class="QCheckBox" name="checkAllowCopies">
            <property name="toolTip">
             <string>Allow run multiplies copy of ScreenGrab</string>

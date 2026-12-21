@@ -102,43 +102,43 @@
 <context>
     <name>ConfigDialog</name>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="190"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="191"/>
         <source>Directory %1 does not exist. Do you want to create it?</source>
         <translation>ਡਾਇਰੈਕਟਰੀ %1 ਮੌਜੂਦ ਨਹੀਂ ਹੈ। ਕੀ ਤੁਸੀਂ ਇਸ ਨੂੰ ਬਣਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="191"/>
-        <location filename="../src/core/ui/configwidget.cpp" line="280"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="282"/>
         <source>Warning</source>
         <translation>ਸਾਵਧਾਨ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="268"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="270"/>
         <source>Select directory</source>
         <translation>ਡਾਇਰੈਕਟਰੀ ਚੁਣੋ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="279"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="281"/>
         <source>Do you want to reset the settings to the defaults?</source>
         <translation>ਕੀ ਤੁਸੀਂ ਮੂਲ ਲਈ ਸੈਟਿੰਗਾਂ ਨੂੰ ਮੁੜ-ਸੈੱਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="313"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="315"/>
         <source>Example: </source>
         <translation>ਮਿਸਾਲ: </translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="354"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="356"/>
         <source>This key is already used in ScreenGrab! Please select another.</source>
         <translation>ਇਹ ਸਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਸਕਰੀਨਗਰੈਬ ਵਲੋਂ ਵਰਤੀ ਜਾ ਰਹੀ ਹੈ। ਹੋਰ ਚੁਣੋ।</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="372"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="374"/>
         <source>This key is not supported on your system!</source>
         <translation>ਇਹ ਸਵਿੱਚ ਤੁਹਾਡੇ ਸਿਸਟਮ ਵਲੋਂ ਸਹਾਇਕ ਨਹੀਂ ਹੈ!</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="392"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="394"/>
         <source>Error</source>
         <translation>ਗਲਤੀ</translation>
     </message>
@@ -229,25 +229,25 @@
         <translation>ਸਕਰੀਨਸ਼ਾਟ ਦੀ ਕਿਸਮ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="85"/>
-        <location filename="../src/core/ui/mainwindow.cpp" line="115"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="86"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="116"/>
         <source>Full screen</source>
         <translation>ਪੂਰੀ ਸਕਰੀਨ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="116"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="117"/>
         <source>Window</source>
         <translation>ਵਿੰਡੋ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="86"/>
-        <location filename="../src/core/ui/mainwindow.cpp" line="117"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="87"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="118"/>
         <source>Screen area</source>
         <translation>ਸਕਰੀਨ ਦਾ ਹਿੱਸਾ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="87"/>
-        <location filename="../src/core/ui/mainwindow.cpp" line="118"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="88"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="119"/>
         <source>Last selected area</source>
         <translation>ਆਖਰੀ ਚੁਣਿਆ ਹਿੱਸਾ</translation>
     </message>
@@ -292,63 +292,63 @@
         <translation>ਟੂਲਬਾਰ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="44"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="45"/>
         <source>New</source>
         <translation>ਨਵਾਂ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="45"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="46"/>
         <source>Save</source>
         <translation>ਸੰਭਾਲੋ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="46"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="47"/>
         <source>Copy</source>
         <translation>ਕਾਪੀ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="47"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="48"/>
         <source>Options</source>
         <translation>ਚੋਣਾਂ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="48"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="49"/>
         <source>About</source>
         <translation>ਇਸ ਬਾਰੇ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="49"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="50"/>
         <source>Quit</source>
         <translation>ਬਾਹਰ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="367"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="368"/>
         <source>Screenshot </source>
         <translation>ਸਕਰੀਨਸ਼ਾਟ </translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="371"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="372"/>
         <source>Double click to open screenshot in external default image viewer</source>
         <translation>ਸਕਰੀਨਸ਼ਾਟ ਨੂੰ ਹੋਰ ਮੂਲ ਚਿੱਤਰ ਦਰਸ਼ਕ ਨਾਲ ਖੋਲ੍ਹਣ ਲਈ ਦੋ ਵਾਰ ਕਲਿੱਕ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="380"/>
-        <location filename="../src/core/ui/mainwindow.cpp" line="549"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="381"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="550"/>
         <source>Hide</source>
         <translation>ਓਹਲੇ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="556"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="557"/>
         <source>Show</source>
         <translation>ਵੇਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="625"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="640"/>
         <source>%1 Files</source>
         <translation>%1 ਫਾਇਲਾਂ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/mainwindow.cpp" line="647"/>
+        <location filename="../src/core/ui/mainwindow.cpp" line="662"/>
         <source>Save As...</source>
         <translation>...ਵਜੋਂ ਸੰਭਾਲੋ</translation>
     </message>
@@ -407,7 +407,7 @@ to take a screenshot.</source>
     <name>configwidget</name>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="26"/>
-        <location filename="../src/core/ui/configwidget.ui" line="536"/>
+        <location filename="../src/core/ui/configwidget.ui" line="546"/>
         <source>Options</source>
         <translation>ਚੋਣਾਂ</translation>
     </message>
@@ -543,112 +543,122 @@ to take a screenshot.</source>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="345"/>
-        <source>Allow run multiplies copy of ScreenGrab</source>
+        <source>Bring ScreenGrab window to the front after capturing a screenshot</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="348"/>
-        <source>Allow multiple instances of ScreenGrab</source>
+        <source>Bring window to front after capture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="355"/>
+        <source>Allow run multiplies copy of ScreenGrab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="358"/>
+        <source>Allow multiple instances of ScreenGrab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="365"/>
         <source>Open in external viewer on double click</source>
         <translation>ਦੋ ਵਾਰ ਕਲਿੱਕ ਕਰਨ ਨਾਲ ਬਾਹਰੀ ਦਰਸ਼ਕ ਵਿੱਚ ਖੋਲ੍ਹੋ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="358"/>
+        <location filename="../src/core/ui/configwidget.ui" line="368"/>
         <source>Enable external viewer</source>
         <translation>ਬਾਹਰੀ ਦਰਸ਼ਕ ਸਮਰੱਥ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="365"/>
+        <location filename="../src/core/ui/configwidget.ui" line="375"/>
         <source>If this is unchecked, the selected area
 might become larger to fit to outer edges</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="369"/>
+        <location filename="../src/core/ui/configwidget.ui" line="379"/>
         <source>Fit to edges inside selected area by right clicking</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="376"/>
+        <location filename="../src/core/ui/configwidget.ui" line="386"/>
         <source>With multiple screens</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="379"/>
+        <location filename="../src/core/ui/configwidget.ui" line="389"/>
         <source>Remember last selected screen in next session</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="386"/>
+        <location filename="../src/core/ui/configwidget.ui" line="396"/>
         <source>Notify on saving and copying</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="395"/>
+        <location filename="../src/core/ui/configwidget.ui" line="405"/>
         <source>Duration:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="462"/>
+        <location filename="../src/core/ui/configwidget.ui" line="472"/>
         <source>Show ScreenGrab in the system tray</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="402"/>
+        <location filename="../src/core/ui/configwidget.ui" line="412"/>
         <source> sec</source>
         <translation> ਸਕਿੰਟ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="469"/>
+        <location filename="../src/core/ui/configwidget.ui" line="479"/>
         <source>Minimize to tray on click close button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="472"/>
+        <location filename="../src/core/ui/configwidget.ui" line="482"/>
         <source>Minimize to tray when closing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="511"/>
+        <location filename="../src/core/ui/configwidget.ui" line="521"/>
         <source>Action</source>
         <translation>ਕਾਰਵਾਈ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="516"/>
+        <location filename="../src/core/ui/configwidget.ui" line="526"/>
         <source>Shortcut</source>
         <translation>ਸ਼ਾਰਟਕੱਟ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="521"/>
+        <location filename="../src/core/ui/configwidget.ui" line="531"/>
         <source>New screen</source>
         <translation>ਨਵੀਂ ਸਕਰੀਨ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="526"/>
+        <location filename="../src/core/ui/configwidget.ui" line="536"/>
         <source>Save screen</source>
         <translation>ਸਕਰੀਨ ਨੂੰ ਸੰਭਾਲੋ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="531"/>
+        <location filename="../src/core/ui/configwidget.ui" line="541"/>
         <source>Copy screen</source>
         <translation>ਸਕਰੀਨ ਨੂੰ ਕਾਪੀ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="541"/>
+        <location filename="../src/core/ui/configwidget.ui" line="551"/>
         <source>Quit</source>
         <translation>ਬਾਹਰ</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="551"/>
+        <location filename="../src/core/ui/configwidget.ui" line="561"/>
         <source>Selected shortcut:</source>
         <translation>ਸ਼ਾਰਟਕੱਟ ਚੁਣੋ:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="558"/>
+        <location filename="../src/core/ui/configwidget.ui" line="568"/>
         <source>Not defined</source>
         <translation type="unfinished"></translation>
     </message>

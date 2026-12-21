@@ -51,6 +51,7 @@
 #define KEY_ZOOMBOX             "zoomAroundMouse"
 #define KEY_NOTIFY              "showNotification"
 #define KEY_TIME_NOTIFY         "notificationTimeout"
+#define KEY_BRING_TO_FRONT      "BringToFront"
 #define KEY_ALLOW_COPIES        "AllowCopies"
 #define KEY_ENABLE_EXT_VIEWER   "enbaleExternalView"
 #define KEY_NODECOR             "noDecorations"
@@ -293,6 +294,16 @@ void Config::setAutoCopyFilenameOnSaving(quint8 val)
     setValue(QLatin1String(KEY_FILENAME_TO_CLB), val);
 }
 
+bool Config::getBringToFront()
+{
+    return value(QLatin1String(KEY_BRING_TO_FRONT)).toBool();
+}
+
+void Config::setBringToFront(bool val)
+{
+    setValue(QLatin1String(KEY_BRING_TO_FRONT), val);
+}
+
 bool Config::getAllowMultipleInstance()
 {
     return value(QLatin1String(KEY_ALLOW_COPIES)).toBool();
@@ -497,6 +508,7 @@ void Config::loadSettings()
 
     _settings->beginGroup(QStringLiteral("System"));
     setCloseInTray(_settings->value(QLatin1String(KEY_CLOSE_INTRAY), DEF_CLOSE_IN_TRAY).toBool());
+    setBringToFront(_settings->value(QLatin1String(KEY_BRING_TO_FRONT), DEF_BRING_TO_FRONT).toBool());
     setAllowMultipleInstance(_settings->value(QLatin1String(KEY_ALLOW_COPIES), DEF_ALLOW_COPIES).toBool());
     setEnableExtView(_settings->value(QLatin1String(KEY_ENABLE_EXT_VIEWER), DEF_ENABLE_EXT_VIEWER).toBool());
     setFitInside(_settings->value(QLatin1String(KEY_FIT_INSIDE), DEF_FIT_INSIDE).toBool());
@@ -529,6 +541,8 @@ void Config::saveSettings()
 
     _settings->beginGroup(QStringLiteral("System"));
     _settings->setValue(QLatin1String(KEY_CLOSE_INTRAY), getCloseInTray());
+    _settings->setValue(QLatin1String(KEY_BRING_TO_FRONT), getBringToFront());
+    _settings->setValue(QLatin1String(KEY_BRING_TO_FRONT), getBringToFront());
     _settings->setValue(QLatin1String(KEY_ALLOW_COPIES), getAllowMultipleInstance());
     _settings->setValue(QLatin1String(KEY_ENABLE_EXT_VIEWER), getEnableExtView());
     _settings->setValue(QLatin1String(KEY_FIT_INSIDE), getFitInside());
@@ -573,6 +587,7 @@ void Config::setDefaultSettings()
     setCloseInTray(DEF_CLOSE_IN_TRAY);
     showNotification(DEF_HAS_NOTIFICATION);
     setNotificationTimeout(DEF_NOTIFICATION_TIMEOUT);
+    setBringToFront(DEF_BRING_TO_FRONT);
     setAllowMultipleInstance(DEF_ALLOW_COPIES);
     // TODO - make set windows size without hardcode values
     // setRestoredWndSize(DEF_WND_WIDTH, DEF_WND_HEIGHT);

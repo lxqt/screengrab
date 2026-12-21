@@ -36,6 +36,7 @@ const bool DEF_X11_NODECOR = false;
 const quint8 DEF_FILENAME_TO_CLB = 0;
 const quint8 DEF_IMG_QUALITY = 80;
 const bool DEF_CLOSE_IN_TRAY = false;
+const bool DEF_BRING_TO_FRONT = true;
 const bool DEF_ALLOW_COPIES = true;
 const bool DEF_ZOOM_AROUND_MOUSE = false;
 // TODO - make set windows size without hardcode values
@@ -164,6 +165,10 @@ public:
 
     quint8 getAutoCopyFilenameOnSaving();
     void setAutoCopyFilenameOnSaving(quint8 val);
+
+    // bring to front
+    bool getBringToFront();
+    void setBringToFront(bool val);
 
     // allow multiple copies
     bool getAllowMultipleInstance();

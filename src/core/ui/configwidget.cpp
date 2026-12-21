@@ -135,6 +135,7 @@ void ConfigDialog::loadSettings()
     _ui->checkAutoSaveFirst->setChecked(conf->getAutoSaveFirst());
 
     _ui->checkInTray->setChecked(conf->getCloseInTray());
+    _ui->checkBringToFront->setChecked(conf->getBringToFront());
     _ui->checkAllowCopies->setChecked(conf->getAllowMultipleInstance());
 
     _ui->checkShowTray->setChecked(conf->getShowTrayIcon());
@@ -219,6 +220,7 @@ void ConfigDialog::saveSettings()
     conf->setAutoSave(_ui->checkAutoSave->isChecked());
     conf->setAutoSaveFirst(_ui->checkAutoSaveFirst->isChecked());
     conf->setCloseInTray(_ui->checkInTray->isChecked());
+    conf->setBringToFront(_ui->checkBringToFront->isChecked());
     conf->setAllowMultipleInstance(_ui->checkAllowCopies->isChecked());
     conf->showNotification(_ui->checkNotify->isChecked());
     conf->setNotificationTimeout(_ui->spinDuration->value());
