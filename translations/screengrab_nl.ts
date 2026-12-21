@@ -102,43 +102,43 @@
 <context>
     <name>ConfigDialog</name>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="191"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
         <source>Directory %1 does not exist. Do you want to create it?</source>
         <translation>De map ‘%1’ bestaat niet. Wilt u deze aanmaken?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
-        <location filename="../src/core/ui/configwidget.cpp" line="282"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="193"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="284"/>
         <source>Warning</source>
         <translation>Waarschuwing</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="270"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="272"/>
         <source>Select directory</source>
         <translation>Kies een map</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="281"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="283"/>
         <source>Do you want to reset the settings to the defaults?</source>
         <translation>Weet u zeker dat u alle standaardinstellingen wilt herstellen?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="315"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="317"/>
         <source>Example: </source>
         <translation>Voorbeeld: </translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="356"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="358"/>
         <source>This key is already used in ScreenGrab! Please select another.</source>
         <translation>Deze toets wordt al gebruikt door ScreenGrab! Kies een andere.</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="374"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="376"/>
         <source>This key is not supported on your system!</source>
         <translation>Deze toets wordt niet ondersteund op uw systeem!</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="394"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="396"/>
         <source>Error</source>
         <translation>Foutmelding</translation>
     </message>
@@ -367,7 +367,7 @@ schermfoto te maken, of op escape
 om af te breken.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="245"/>
+        <location filename="../src/core/regionselect.cpp" line="247"/>
         <source>Click and drag to draw a rectangle,
 right click to fit to edges,
 double click or press Enter
@@ -378,7 +378,7 @@ randen. Dubbelklik of druk op Enter om de
 schermfoto te maken.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="305"/>
+        <location filename="../src/core/regionselect.cpp" line="308"/>
         <source>%1 x %2 pixels </source>
         <translation>%1 x %2 pixels </translation>
     </message>
@@ -413,7 +413,7 @@ schermfoto te maken.</translation>
     <name>configwidget</name>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="26"/>
-        <location filename="../src/core/ui/configwidget.ui" line="546"/>
+        <location filename="../src/core/ui/configwidget.ui" line="556"/>
         <source>Options</source>
         <translation>Instellingen</translation>
     </message>
@@ -591,81 +591,91 @@ vergroot zodat het binnen de buitenste randen past</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="386"/>
+        <source>Show instructions box when selecting a screen area</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="389"/>
+        <source>Show help text during area selection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="396"/>
         <source>With multiple screens</source>
         <translation>Met meerdere schermen</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="389"/>
+        <location filename="../src/core/ui/configwidget.ui" line="399"/>
         <source>Remember last selected screen in next session</source>
         <translation>Vorig scherm gebruiken na opstarten</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="396"/>
+        <location filename="../src/core/ui/configwidget.ui" line="406"/>
         <source>Notify on saving and copying</source>
         <translation>Melding tonen na opslaan en kopiëren</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="405"/>
+        <location filename="../src/core/ui/configwidget.ui" line="415"/>
         <source>Duration:</source>
         <translation>Duur:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="472"/>
+        <location filename="../src/core/ui/configwidget.ui" line="482"/>
         <source>Show ScreenGrab in the system tray</source>
         <translation>Systeemvakpictogram tonen</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="412"/>
+        <location filename="../src/core/ui/configwidget.ui" line="422"/>
         <source> sec</source>
         <translation> sec.</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="479"/>
+        <location filename="../src/core/ui/configwidget.ui" line="489"/>
         <source>Minimize to tray on click close button</source>
         <translation>Minimaliseer ScreenGrab naar het systeemvak na het klikken op de sluitknop</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="482"/>
+        <location filename="../src/core/ui/configwidget.ui" line="492"/>
         <source>Minimize to tray when closing</source>
         <translation>Minimaliseren naar systeemvak in plaats van sluiten</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="521"/>
+        <location filename="../src/core/ui/configwidget.ui" line="531"/>
         <source>Action</source>
         <translation>Actie</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="526"/>
+        <location filename="../src/core/ui/configwidget.ui" line="536"/>
         <source>Shortcut</source>
         <translation>Sneltoets</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="531"/>
+        <location filename="../src/core/ui/configwidget.ui" line="541"/>
         <source>New screen</source>
         <translation>Nieuwe schermfoto</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="536"/>
+        <location filename="../src/core/ui/configwidget.ui" line="546"/>
         <source>Save screen</source>
         <translation>Schermfoto opslaan</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="541"/>
+        <location filename="../src/core/ui/configwidget.ui" line="551"/>
         <source>Copy screen</source>
         <translation>Schermfoto kopiëren</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="551"/>
+        <location filename="../src/core/ui/configwidget.ui" line="561"/>
         <source>Quit</source>
         <translation>Afsluiten</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="561"/>
+        <location filename="../src/core/ui/configwidget.ui" line="571"/>
         <source>Selected shortcut:</source>
         <translation>Gekozen sneltoets:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="568"/>
+        <location filename="../src/core/ui/configwidget.ui" line="578"/>
         <source>Not defined</source>
         <translation>Niet ingesteld</translation>
     </message>

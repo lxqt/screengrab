@@ -102,43 +102,43 @@
 <context>
     <name>ConfigDialog</name>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="191"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
         <source>Directory %1 does not exist. Do you want to create it?</source>
         <translation>Le répertoire %1 n&apos;existe pas. Voulez-vous le créer ?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
-        <location filename="../src/core/ui/configwidget.cpp" line="282"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="193"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="284"/>
         <source>Warning</source>
         <translation>Attention</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="270"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="272"/>
         <source>Select directory</source>
         <translation>Choisir un répertoire</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="281"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="283"/>
         <source>Do you want to reset the settings to the defaults?</source>
         <translation>Voulez-vous rétablir les paramètres par défaut ?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="315"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="317"/>
         <source>Example: </source>
         <translation>Exemple : </translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="356"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="358"/>
         <source>This key is already used in ScreenGrab! Please select another.</source>
         <translation>Cette touche est déjà utilisé dans ScreenGrab ! Veuillez en sélectionner une autre.</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="374"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="376"/>
         <source>This key is not supported on your system!</source>
         <translation>Cette touche n&apos;est pas supportée par votre système !</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="394"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="396"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
@@ -367,7 +367,7 @@ pour faire une capture d’écran,
 ou appuyez sur Échap pour annuler.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="245"/>
+        <location filename="../src/core/regionselect.cpp" line="247"/>
         <source>Click and drag to draw a rectangle,
 right click to fit to edges,
 double click or press Enter
@@ -378,7 +378,7 @@ double-cliquez ou appuyez sur Entrée
 pour prendre une capture d&apos;écran.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="305"/>
+        <location filename="../src/core/regionselect.cpp" line="308"/>
         <source>%1 x %2 pixels </source>
         <translation>%1 x %2 pixels </translation>
     </message>
@@ -413,7 +413,7 @@ pour prendre une capture d&apos;écran.</translation>
     <name>configwidget</name>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="26"/>
-        <location filename="../src/core/ui/configwidget.ui" line="546"/>
+        <location filename="../src/core/ui/configwidget.ui" line="556"/>
         <source>Options</source>
         <translation>Options</translation>
     </message>
@@ -500,17 +500,17 @@ peut devenir plus grande pour s&apos;adapter aux bords extérieurs</translation>
         <translation>Ajuster aux bords à l&apos;intérieur de la zone sélectionnée par un clic droit</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="396"/>
+        <location filename="../src/core/ui/configwidget.ui" line="406"/>
         <source>Notify on saving and copying</source>
         <translation>Notifier lors de l’enregistrement et de la copie</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="405"/>
+        <location filename="../src/core/ui/configwidget.ui" line="415"/>
         <source>Duration:</source>
         <translation>Durée&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="412"/>
+        <location filename="../src/core/ui/configwidget.ui" line="422"/>
         <source> sec</source>
         <translation> sec</translation>
     </message>
@@ -606,66 +606,76 @@ peut devenir plus grande pour s&apos;adapter aux bords extérieurs</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="386"/>
+        <source>Show instructions box when selecting a screen area</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="389"/>
+        <source>Show help text during area selection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="396"/>
         <source>With multiple screens</source>
         <translation>Avec plusieurs écrans</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="389"/>
+        <location filename="../src/core/ui/configwidget.ui" line="399"/>
         <source>Remember last selected screen in next session</source>
         <translation>Se souvenir du dernier écran sélectionné lors de la prochaine session</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="472"/>
+        <location filename="../src/core/ui/configwidget.ui" line="482"/>
         <source>Show ScreenGrab in the system tray</source>
         <translation>Afficher ScreenGrab dans la barre des tâches</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="479"/>
+        <location filename="../src/core/ui/configwidget.ui" line="489"/>
         <source>Minimize to tray on click close button</source>
         <translation>Minimiser lors d&apos;un clic sur le bouton de fermeture</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="482"/>
+        <location filename="../src/core/ui/configwidget.ui" line="492"/>
         <source>Minimize to tray when closing</source>
         <translation>Minimiser lors d&apos;un clic sur le bouton de fermeture</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="521"/>
+        <location filename="../src/core/ui/configwidget.ui" line="531"/>
         <source>Action</source>
         <translation>Action</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="526"/>
+        <location filename="../src/core/ui/configwidget.ui" line="536"/>
         <source>Shortcut</source>
         <translation>Raccourci</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="531"/>
+        <location filename="../src/core/ui/configwidget.ui" line="541"/>
         <source>New screen</source>
         <translation>Nouvelle capture</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="536"/>
+        <location filename="../src/core/ui/configwidget.ui" line="546"/>
         <source>Save screen</source>
         <translation>Enregistrer la capture</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="541"/>
+        <location filename="../src/core/ui/configwidget.ui" line="551"/>
         <source>Copy screen</source>
         <translation>Copier la capture</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="551"/>
+        <location filename="../src/core/ui/configwidget.ui" line="561"/>
         <source>Quit</source>
         <translation>Quitter</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="561"/>
+        <location filename="../src/core/ui/configwidget.ui" line="571"/>
         <source>Selected shortcut:</source>
         <translation>Raccourci sélectionné :</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="568"/>
+        <location filename="../src/core/ui/configwidget.ui" line="578"/>
         <source>Not defined</source>
         <translation>Non défini</translation>
     </message>

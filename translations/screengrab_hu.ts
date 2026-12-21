@@ -102,43 +102,43 @@
 <context>
     <name>ConfigDialog</name>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="191"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
         <source>Directory %1 does not exist. Do you want to create it?</source>
         <translation>Könyvtár %1 nem létezik. Létre szeretné hozni?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
-        <location filename="../src/core/ui/configwidget.cpp" line="282"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="193"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="284"/>
         <source>Warning</source>
         <translation>Figyelmeztetés</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="270"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="272"/>
         <source>Select directory</source>
         <translation>Könyvtár kiválasztása</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="281"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="283"/>
         <source>Do you want to reset the settings to the defaults?</source>
         <translation>Vissza szeretné állítani a beállításokat az alapértelmezett értékre?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="315"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="317"/>
         <source>Example: </source>
         <translation>Példa: </translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="356"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="358"/>
         <source>This key is already used in ScreenGrab! Please select another.</source>
         <translation>Ezt a billentyűt már használja a ScreenGrab! Válasszon másikat.</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="374"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="376"/>
         <source>This key is not supported on your system!</source>
         <translation>Ez a billentyű nem támogatott ezen a rendszeren!</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="394"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="396"/>
         <source>Error</source>
         <translation>Hiba</translation>
     </message>
@@ -367,7 +367,7 @@ képernyőkép készítéséhez,
 vagy nyomja meg az Esc billentyűt a megszakításhoz.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="245"/>
+        <location filename="../src/core/regionselect.cpp" line="247"/>
         <source>Click and drag to draw a rectangle,
 right click to fit to edges,
 double click or press Enter
@@ -378,7 +378,7 @@ kattintson duplán, vagy nyomja meg az Enter billentyűt
 a befejezéshez.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="305"/>
+        <location filename="../src/core/regionselect.cpp" line="308"/>
         <source>%1 x %2 pixels </source>
         <translation>%1 x %2 pixel </translation>
     </message>
@@ -413,7 +413,7 @@ a befejezéshez.</translation>
     <name>configwidget</name>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="26"/>
-        <location filename="../src/core/ui/configwidget.ui" line="546"/>
+        <location filename="../src/core/ui/configwidget.ui" line="556"/>
         <source>Options</source>
         <translation>Beállítások</translation>
     </message>
@@ -591,81 +591,91 @@ nagyobb lehet, hogy illeszkedjen a külső szélekhez</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="386"/>
+        <source>Show instructions box when selecting a screen area</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="389"/>
+        <source>Show help text during area selection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="396"/>
         <source>With multiple screens</source>
         <translation>Több képernyő esetén</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="389"/>
+        <location filename="../src/core/ui/configwidget.ui" line="399"/>
         <source>Remember last selected screen in next session</source>
         <translation>Az utoljára kiválasztott képernyő megjegyzése a következő munkamenetben</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="396"/>
+        <location filename="../src/core/ui/configwidget.ui" line="406"/>
         <source>Notify on saving and copying</source>
         <translation>Értesítés mentéskor és másoláskor</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="405"/>
+        <location filename="../src/core/ui/configwidget.ui" line="415"/>
         <source>Duration:</source>
         <translation>Időtartam:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="472"/>
+        <location filename="../src/core/ui/configwidget.ui" line="482"/>
         <source>Show ScreenGrab in the system tray</source>
         <translation>ScreenGrab megjelenítése a rendszertálcán</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="412"/>
+        <location filename="../src/core/ui/configwidget.ui" line="422"/>
         <source> sec</source>
         <translation> mp</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="479"/>
+        <location filename="../src/core/ui/configwidget.ui" line="489"/>
         <source>Minimize to tray on click close button</source>
         <translation>Bezárás gombra kattintáskor minimalizálás a rendszertálcára</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="482"/>
+        <location filename="../src/core/ui/configwidget.ui" line="492"/>
         <source>Minimize to tray when closing</source>
         <translation>Bezáráskor minimalizálás a renszertálcára</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="521"/>
+        <location filename="../src/core/ui/configwidget.ui" line="531"/>
         <source>Action</source>
         <translation>Művelet</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="526"/>
+        <location filename="../src/core/ui/configwidget.ui" line="536"/>
         <source>Shortcut</source>
         <translation>Kombináció</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="531"/>
+        <location filename="../src/core/ui/configwidget.ui" line="541"/>
         <source>New screen</source>
         <translation>Új képernyőkép</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="536"/>
+        <location filename="../src/core/ui/configwidget.ui" line="546"/>
         <source>Save screen</source>
         <translation>Képernyőkép mentése</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="541"/>
+        <location filename="../src/core/ui/configwidget.ui" line="551"/>
         <source>Copy screen</source>
         <translation>Képernyőkép másolása</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="551"/>
+        <location filename="../src/core/ui/configwidget.ui" line="561"/>
         <source>Quit</source>
         <translation>Kilépés</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="561"/>
+        <location filename="../src/core/ui/configwidget.ui" line="571"/>
         <source>Selected shortcut:</source>
         <translation>Kiválasztott gyorsbillentyű:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="568"/>
+        <location filename="../src/core/ui/configwidget.ui" line="578"/>
         <source>Not defined</source>
         <translation>Nincs meghatározva</translation>
     </message>

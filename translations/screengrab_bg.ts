@@ -102,43 +102,43 @@
 <context>
     <name>ConfigDialog</name>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="191"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
         <source>Directory %1 does not exist. Do you want to create it?</source>
         <translation>Директория %1 не съществува. Искате ли да я създадете?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
-        <location filename="../src/core/ui/configwidget.cpp" line="282"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="193"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="284"/>
         <source>Warning</source>
         <translation>Внимание</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="270"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="272"/>
         <source>Select directory</source>
         <translation>Избиране на директория</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="281"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="283"/>
         <source>Do you want to reset the settings to the defaults?</source>
         <translation>Искате ли да възстановите настройките по подразбиране?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="315"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="317"/>
         <source>Example: </source>
         <translation>Например: </translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="356"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="358"/>
         <source>This key is already used in ScreenGrab! Please select another.</source>
         <translation>Този клавиш вече се използва в ScreenGrab! Моля, изберете друг.</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="374"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="376"/>
         <source>This key is not supported on your system!</source>
         <translation>Този клавиш не се поддържа от вашата система!</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="394"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="396"/>
         <source>Error</source>
         <translation>Грешка</translation>
     </message>
@@ -367,7 +367,7 @@ or press Escape to cancel.</source>
 или натиснете Escape за отмяна.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="245"/>
+        <location filename="../src/core/regionselect.cpp" line="247"/>
         <source>Click and drag to draw a rectangle,
 right click to fit to edges,
 double click or press Enter
@@ -378,7 +378,7 @@ to take a screenshot.</source>
 за да направите екранна снимка.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="305"/>
+        <location filename="../src/core/regionselect.cpp" line="308"/>
         <source>%1 x %2 pixels </source>
         <translation>%1 x %2 пиксела </translation>
     </message>
@@ -413,7 +413,7 @@ to take a screenshot.</source>
     <name>configwidget</name>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="26"/>
-        <location filename="../src/core/ui/configwidget.ui" line="546"/>
+        <location filename="../src/core/ui/configwidget.ui" line="556"/>
         <source>Options</source>
         <translation>Настройки</translation>
     </message>
@@ -591,81 +591,91 @@ might become larger to fit to outer edges</source>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="386"/>
+        <source>Show instructions box when selecting a screen area</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="389"/>
+        <source>Show help text during area selection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="396"/>
         <source>With multiple screens</source>
         <translation>С множество екрани</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="389"/>
+        <location filename="../src/core/ui/configwidget.ui" line="399"/>
         <source>Remember last selected screen in next session</source>
         <translation>Запомняне на последният избран екран в следващата сесия</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="396"/>
+        <location filename="../src/core/ui/configwidget.ui" line="406"/>
         <source>Notify on saving and copying</source>
         <translation>Уведомяване при запазване и копиране</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="405"/>
+        <location filename="../src/core/ui/configwidget.ui" line="415"/>
         <source>Duration:</source>
         <translation>Продължителност:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="472"/>
+        <location filename="../src/core/ui/configwidget.ui" line="482"/>
         <source>Show ScreenGrab in the system tray</source>
         <translation>Показване на ScreenGrab в системната област</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="412"/>
+        <location filename="../src/core/ui/configwidget.ui" line="422"/>
         <source> sec</source>
         <translation> s</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="479"/>
+        <location filename="../src/core/ui/configwidget.ui" line="489"/>
         <source>Minimize to tray on click close button</source>
         <translation>Минимизиране в системната област при щракване върху бутона за затваряне</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="482"/>
+        <location filename="../src/core/ui/configwidget.ui" line="492"/>
         <source>Minimize to tray when closing</source>
         <translation>Минимизиране в системната област при затваряне</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="521"/>
+        <location filename="../src/core/ui/configwidget.ui" line="531"/>
         <source>Action</source>
         <translation>Действие</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="526"/>
+        <location filename="../src/core/ui/configwidget.ui" line="536"/>
         <source>Shortcut</source>
         <translation>Клавишна комбинация</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="531"/>
+        <location filename="../src/core/ui/configwidget.ui" line="541"/>
         <source>New screen</source>
         <translation>Нов екран</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="536"/>
+        <location filename="../src/core/ui/configwidget.ui" line="546"/>
         <source>Save screen</source>
         <translation>Запазване на екрана</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="541"/>
+        <location filename="../src/core/ui/configwidget.ui" line="551"/>
         <source>Copy screen</source>
         <translation>Копиране на екрана</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="551"/>
+        <location filename="../src/core/ui/configwidget.ui" line="561"/>
         <source>Quit</source>
         <translation>Изход</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="561"/>
+        <location filename="../src/core/ui/configwidget.ui" line="571"/>
         <source>Selected shortcut:</source>
         <translation>Избрана клавишна комбинация:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="568"/>
+        <location filename="../src/core/ui/configwidget.ui" line="578"/>
         <source>Not defined</source>
         <translation>Не е зададено</translation>
     </message>

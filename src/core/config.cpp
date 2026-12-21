@@ -57,6 +57,7 @@
 #define KEY_NODECOR             "noDecorations"
 #define KEY_INCLUDE_CURSOR      "includeCursor"
 #define KEY_FIT_INSIDE          "fitInside"
+#define KEY_SHOW_SELECTION_HELP "ShowSelectionHelp"
 #define KEY_REM_LAST_SCREEN     "remLastScreen"
 #define KEY_LAST_SELECTION      "lastSelection"
 
@@ -446,6 +447,16 @@ void Config::setFitInside(bool val)
     setValue(QLatin1String(KEY_FIT_INSIDE), val);
 }
 
+bool Config::getShowSelectionHelp()
+{
+    return value(QLatin1String(KEY_SHOW_SELECTION_HELP)).toBool();
+}
+
+void Config::setShowSelectionHelp(bool val)
+{
+    setValue(QLatin1String(KEY_SHOW_SELECTION_HELP), val);
+}
+
 bool Config::getRemLastScreen()
 {
     return value(QLatin1String(KEY_REM_LAST_SCREEN)).toBool();
@@ -512,6 +523,7 @@ void Config::loadSettings()
     setAllowMultipleInstance(_settings->value(QLatin1String(KEY_ALLOW_COPIES), DEF_ALLOW_COPIES).toBool());
     setEnableExtView(_settings->value(QLatin1String(KEY_ENABLE_EXT_VIEWER), DEF_ENABLE_EXT_VIEWER).toBool());
     setFitInside(_settings->value(QLatin1String(KEY_FIT_INSIDE), DEF_FIT_INSIDE).toBool());
+    setShowSelectionHelp(_settings->value(QLatin1String(KEY_SHOW_SELECTION_HELP), DEF_SHOW_SELECTION_HELP).toBool());
     setRemLastScreen(_settings->value(QLatin1String(KEY_REM_LAST_SCREEN), DEF_REM_LAST_SCREEN).toBool());
     _settings->endGroup();
 
@@ -546,6 +558,7 @@ void Config::saveSettings()
     _settings->setValue(QLatin1String(KEY_ALLOW_COPIES), getAllowMultipleInstance());
     _settings->setValue(QLatin1String(KEY_ENABLE_EXT_VIEWER), getEnableExtView());
     _settings->setValue(QLatin1String(KEY_FIT_INSIDE), getFitInside());
+    _settings->setValue(QLatin1String(KEY_SHOW_SELECTION_HELP), getShowSelectionHelp());
     _settings->setValue(QLatin1String(KEY_REM_LAST_SCREEN), getRemLastScreen());
     _settings->endGroup();
 
@@ -594,6 +607,7 @@ void Config::setDefaultSettings()
     setShowTrayIcon(DEF_SHOW_TRAY);
     setEnableExtView(DEF_ENABLE_EXT_VIEWER);
     setFitInside(DEF_FIT_INSIDE);
+    setShowSelectionHelp(DEF_SHOW_SELECTION_HELP);
 
     _shortcuts->setDefaultSettings();
 

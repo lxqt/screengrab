@@ -102,43 +102,43 @@
 <context>
     <name>ConfigDialog</name>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="191"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
         <source>Directory %1 does not exist. Do you want to create it?</source>
         <translation>Katalogo %1 nėra. Ar norite jį sukurti?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
-        <location filename="../src/core/ui/configwidget.cpp" line="282"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="193"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="284"/>
         <source>Warning</source>
         <translation>Įspėjimas</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="270"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="272"/>
         <source>Select directory</source>
         <translation>Pasirinkite katalogą</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="281"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="283"/>
         <source>Do you want to reset the settings to the defaults?</source>
         <translation>Ar norite atstatyti nustatymus į numatytuosius?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="315"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="317"/>
         <source>Example: </source>
         <translation>Pavyzdys: </translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="356"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="358"/>
         <source>This key is already used in ScreenGrab! Please select another.</source>
         <translation>Ši klavišų kombinacija jau yra naudojama programoje ScreenGrab! Pasirinkite kitą.</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="374"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="376"/>
         <source>This key is not supported on your system!</source>
         <translation>Ši klavišų kombinacija jūsų sistemoje nėra palaikoma!</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="394"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="396"/>
         <source>Error</source>
         <translation>Klaida</translation>
     </message>
@@ -369,7 +369,7 @@ padaryti ekrano kopiją arba paspauskite
 Grįžimo (Esc) klavišą norėdami atsisakyti.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="245"/>
+        <location filename="../src/core/regionselect.cpp" line="247"/>
         <source>Click and drag to draw a rectangle,
 right click to fit to edges,
 double click or press Enter
@@ -380,7 +380,7 @@ spustelėkite du kartus kairiuoju pelės mygtuku arba
 paspauskite Įvedimo (Enter) klavišą, kad padarytumėte ekrano kopiją.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="305"/>
+        <location filename="../src/core/regionselect.cpp" line="308"/>
         <source>%1 x %2 pixels </source>
         <translation>%1 x %2 pikselių </translation>
     </message>
@@ -415,7 +415,7 @@ paspauskite Įvedimo (Enter) klavišą, kad padarytumėte ekrano kopiją.</trans
     <name>configwidget</name>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="26"/>
-        <location filename="../src/core/ui/configwidget.ui" line="546"/>
+        <location filename="../src/core/ui/configwidget.ui" line="556"/>
         <source>Options</source>
         <translation>Parinktys</translation>
     </message>
@@ -593,81 +593,91 @@ gali tapti didesnė taip, kad tilptų į išorinius kraštus</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="386"/>
+        <source>Show instructions box when selecting a screen area</source>
+        <translation>Rodyti instrukcijų langelį pasirenkant ekrano sritį</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="389"/>
+        <source>Show help text during area selection</source>
+        <translation>Rodyti pagalbos tekstą pasirenkant sritį</translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="396"/>
         <source>With multiple screens</source>
         <translation>Su keliais ekranais</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="389"/>
+        <location filename="../src/core/ui/configwidget.ui" line="399"/>
         <source>Remember last selected screen in next session</source>
         <translation>Kito seanso metu prisiminti paskiausiai pasirinktą ekraną</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="396"/>
+        <location filename="../src/core/ui/configwidget.ui" line="406"/>
         <source>Notify on saving and copying</source>
         <translation>Rodyti pranešimus įrašant ar kopijuojant</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="405"/>
+        <location filename="../src/core/ui/configwidget.ui" line="415"/>
         <source>Duration:</source>
         <translation>Trukmė:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="472"/>
+        <location filename="../src/core/ui/configwidget.ui" line="482"/>
         <source>Show ScreenGrab in the system tray</source>
         <translation>Rodyti ScreenGrab sistemos dėkle</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="412"/>
+        <location filename="../src/core/ui/configwidget.ui" line="422"/>
         <source> sec</source>
         <translation>sek.</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="479"/>
+        <location filename="../src/core/ui/configwidget.ui" line="489"/>
         <source>Minimize to tray on click close button</source>
         <translation>Spustelėjus užvėrimo mygtuką, suskleisti į dėklą</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="482"/>
+        <location filename="../src/core/ui/configwidget.ui" line="492"/>
         <source>Minimize to tray when closing</source>
         <translation>Užvėrus, suskleisti į dėklą</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="521"/>
+        <location filename="../src/core/ui/configwidget.ui" line="531"/>
         <source>Action</source>
         <translation>Veiksmas</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="526"/>
+        <location filename="../src/core/ui/configwidget.ui" line="536"/>
         <source>Shortcut</source>
         <translation>Spartusis klavišas</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="531"/>
+        <location filename="../src/core/ui/configwidget.ui" line="541"/>
         <source>New screen</source>
         <translation>Nauja ekrano kopija</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="536"/>
+        <location filename="../src/core/ui/configwidget.ui" line="546"/>
         <source>Save screen</source>
         <translation>Įrašyti ekrano kopiją</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="541"/>
+        <location filename="../src/core/ui/configwidget.ui" line="551"/>
         <source>Copy screen</source>
         <translation>Kopijuoti ekrano kopiją</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="551"/>
+        <location filename="../src/core/ui/configwidget.ui" line="561"/>
         <source>Quit</source>
         <translation>Išeiti</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="561"/>
+        <location filename="../src/core/ui/configwidget.ui" line="571"/>
         <source>Selected shortcut:</source>
         <translation>Pasirinktas spartusis klavišas:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="568"/>
+        <location filename="../src/core/ui/configwidget.ui" line="578"/>
         <source>Not defined</source>
         <translation>Neapibrėžta</translation>
     </message>
