@@ -371,6 +371,16 @@ might become larger to fit to outer edges</string>
           </widget>
          </item>
          <item>
+          <widget class="QCheckBox" name="checkShowSelectionHelp">
+           <property name="toolTip">
+            <string>Show instructions box when selecting a screen area</string>
+           </property>
+           <property name="text">
+            <string>Show help text during area selection</string>
+           </property>
+          </widget>
+         </item>
+         <item>
           <widget class="QCheckBox" name="checkLastScreen">
            <property name="toolTip">
             <string>With multiple screens</string>

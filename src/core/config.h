@@ -51,6 +51,7 @@ const bool DEF_SHOW_TRAY = true;
 const bool DEF_ENABLE_EXT_VIEWER = true;
 const bool DEF_INCLUDE_CURSOR = false;
 const bool DEF_FIT_INSIDE = true;
+const bool DEF_SHOW_SELECTION_HELP = true;
 const bool DEF_REM_LAST_SCREEN = false;
 
 class Settings : public QSettings // prevents redundant writings
@@ -236,6 +237,10 @@ public:
 
     bool getFitInside();
     void setFitInside(bool val);
+
+    // show/hide help overlay
+    bool getShowSelectionHelp();
+    void setShowSelectionHelp(bool val);
 
     // whether the last screen should be remembered (only for Wayland)
     bool getRemLastScreen();
