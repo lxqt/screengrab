@@ -189,7 +189,7 @@
     <message>
         <location filename="../src/core/core.cpp" line="82"/>
         <source>Run the application with a hidden main window</source>
-        <translation>Avvia l&apos;&apos;applicazione con la finestra principale nascosta</translation>
+        <translation>Avvia l&apos;applicazione con la finestra principale nascosta</translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="85"/>
