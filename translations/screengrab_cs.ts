@@ -102,43 +102,43 @@
 <context>
     <name>ConfigDialog</name>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="190"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="191"/>
         <source>Directory %1 does not exist. Do you want to create it?</source>
         <translation>Složka %1 neexistuje. Chcete ji vytvořit?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="191"/>
-        <location filename="../src/core/ui/configwidget.cpp" line="280"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="282"/>
         <source>Warning</source>
         <translation>Varování</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="268"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="270"/>
         <source>Select directory</source>
         <translation>Vybrat složku</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="279"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="281"/>
         <source>Do you want to reset the settings to the defaults?</source>
         <translation>Opravdu chcete vrátit nastavení do výchozích hodnot?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="313"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="315"/>
         <source>Example: </source>
         <translation>Příklad: </translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="354"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="356"/>
         <source>This key is already used in ScreenGrab! Please select another.</source>
         <translation>Tato klávesa je už ve ScreeGrab přiřazena něčemu jinému! Vyberte jinou.</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="372"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="374"/>
         <source>This key is not supported on your system!</source>
         <translation>Tato klávesa není ve vámi používaném operačním systému podporována!</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="392"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="394"/>
         <source>Error</source>
         <translation>Chyba</translation>
     </message>
@@ -367,7 +367,7 @@ pořiďte snímek obrazovky,
 nebo stisknutím Esc zrušte.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="245"/>
+        <location filename="../src/core/regionselect.cpp" line="247"/>
         <source>Click and drag to draw a rectangle,
 right click to fit to edges,
 double click or press Enter
@@ -379,7 +379,7 @@ dvojklikem nebo stiskem klávesy
 Enter pořiďte snímek obrazovky.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="305"/>
+        <location filename="../src/core/regionselect.cpp" line="308"/>
         <source>%1 x %2 pixels </source>
         <translation>%1 x %2 pixelů </translation>
     </message>
@@ -414,7 +414,7 @@ Enter pořiďte snímek obrazovky.</translation>
     <name>configwidget</name>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="26"/>
-        <location filename="../src/core/ui/configwidget.ui" line="536"/>
+        <location filename="../src/core/ui/configwidget.ui" line="546"/>
         <source>Options</source>
         <translation>Předvolby</translation>
     </message>
@@ -582,81 +582,91 @@ se může zvětšit aby obsáhla vnější hrany</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="376"/>
+        <source>Show instructions box when selecting a screen area</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="379"/>
+        <source>Show help text during area selection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="386"/>
         <source>With multiple screens</source>
         <translation>S vícero obrazovkami</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="379"/>
+        <location filename="../src/core/ui/configwidget.ui" line="389"/>
         <source>Remember last selected screen in next session</source>
         <translation>Zapamatovat si naposledy vybranou obrazovku pro příští relaci</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="386"/>
+        <location filename="../src/core/ui/configwidget.ui" line="396"/>
         <source>Notify on saving and copying</source>
         <translation>Upozornit při ukládání a kopírování</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="395"/>
+        <location filename="../src/core/ui/configwidget.ui" line="405"/>
         <source>Duration:</source>
         <translation>Délka trvání:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="462"/>
+        <location filename="../src/core/ui/configwidget.ui" line="472"/>
         <source>Show ScreenGrab in the system tray</source>
         <translation>Zobrazovat ScreenGrab v oznamovací oblasti</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="402"/>
+        <location filename="../src/core/ui/configwidget.ui" line="412"/>
         <source> sec</source>
         <translation> sek</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="469"/>
+        <location filename="../src/core/ui/configwidget.ui" line="479"/>
         <source>Minimize to tray on click close button</source>
         <translation>Při kliknutí na tlačítko zavření minimalizovat do oznamovací oblasti</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="472"/>
+        <location filename="../src/core/ui/configwidget.ui" line="482"/>
         <source>Minimize to tray when closing</source>
         <translation>Při zavření minimalizovat do oznamovací oblasti panelu</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="511"/>
+        <location filename="../src/core/ui/configwidget.ui" line="521"/>
         <source>Action</source>
         <translation>Akce</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="516"/>
+        <location filename="../src/core/ui/configwidget.ui" line="526"/>
         <source>Shortcut</source>
         <translation>Klávesová zkratka</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="521"/>
+        <location filename="../src/core/ui/configwidget.ui" line="531"/>
         <source>New screen</source>
         <translation>Nová obrazovka</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="526"/>
+        <location filename="../src/core/ui/configwidget.ui" line="536"/>
         <source>Save screen</source>
         <translation>Uložit obrazovku</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="531"/>
+        <location filename="../src/core/ui/configwidget.ui" line="541"/>
         <source>Copy screen</source>
         <translation>Zkopírovat obrazovku</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="541"/>
+        <location filename="../src/core/ui/configwidget.ui" line="551"/>
         <source>Quit</source>
         <translation>Ukončit</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="551"/>
+        <location filename="../src/core/ui/configwidget.ui" line="561"/>
         <source>Selected shortcut:</source>
         <translation>Označená klávesová zkratka:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="558"/>
+        <location filename="../src/core/ui/configwidget.ui" line="568"/>
         <source>Not defined</source>
         <translation>Neurčeno</translation>
     </message>

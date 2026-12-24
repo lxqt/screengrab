@@ -102,43 +102,43 @@
 <context>
     <name>ConfigDialog</name>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="190"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="191"/>
         <source>Directory %1 does not exist. Do you want to create it?</source>
         <translation>Mape %1 nepastāv. Vai vēlaties to izveidot?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="191"/>
-        <location filename="../src/core/ui/configwidget.cpp" line="280"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="192"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="282"/>
         <source>Warning</source>
         <translation>Brīdinājums</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="268"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="270"/>
         <source>Select directory</source>
         <translation>Izvēlieties mapi</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="279"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="281"/>
         <source>Do you want to reset the settings to the defaults?</source>
         <translation>Vai vēlaties atiestatīt noklusējuma iestatījumus?</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="313"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="315"/>
         <source>Example: </source>
         <translation>Piemērs: </translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="354"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="356"/>
         <source>This key is already used in ScreenGrab! Please select another.</source>
         <translation>Šis taustiņš ScreenGrab jau tiek izmantots! Lūdzu, izvēlieties citu.</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="372"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="374"/>
         <source>This key is not supported on your system!</source>
         <translation>Šis taustiņš jūsu sistēmā netiek atbalstīts!</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.cpp" line="392"/>
+        <location filename="../src/core/ui/configwidget.cpp" line="394"/>
         <source>Error</source>
         <translation>Kļūda</translation>
     </message>
@@ -367,7 +367,7 @@ lai uzņemtu ekrānattēlu,
 vai nospiediet Escape, lai atceltu.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="245"/>
+        <location filename="../src/core/regionselect.cpp" line="247"/>
         <source>Click and drag to draw a rectangle,
 right click to fit to edges,
 double click or press Enter
@@ -378,7 +378,7 @@ veiciet dubultklikšķi vai nospiediet Enter,
 lai uzņemtu ekrānattēlu.</translation>
     </message>
     <message>
-        <location filename="../src/core/regionselect.cpp" line="305"/>
+        <location filename="../src/core/regionselect.cpp" line="308"/>
         <source>%1 x %2 pixels </source>
         <translation>%1 x %2 pikseļi </translation>
     </message>
@@ -413,7 +413,7 @@ lai uzņemtu ekrānattēlu.</translation>
     <name>configwidget</name>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="26"/>
-        <location filename="../src/core/ui/configwidget.ui" line="536"/>
+        <location filename="../src/core/ui/configwidget.ui" line="546"/>
         <source>Options</source>
         <translation>Opcijas</translation>
     </message>
@@ -581,81 +581,91 @@ var kļūt lielāks, lai pielāgotos ārējām malām</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="376"/>
+        <source>Show instructions box when selecting a screen area</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="379"/>
+        <source>Show help text during area selection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/core/ui/configwidget.ui" line="386"/>
         <source>With multiple screens</source>
         <translation>Ja ir vairāki ekrāni</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="379"/>
+        <location filename="../src/core/ui/configwidget.ui" line="389"/>
         <source>Remember last selected screen in next session</source>
         <translation>Nākamajā sesijā atcerēties pēdējo atlasīto ekrānu</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="386"/>
+        <location filename="../src/core/ui/configwidget.ui" line="396"/>
         <source>Notify on saving and copying</source>
         <translation>Paziņot par saglabāšanu un kopēšanu</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="395"/>
+        <location filename="../src/core/ui/configwidget.ui" line="405"/>
         <source>Duration:</source>
         <translation>Ilgums:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="462"/>
+        <location filename="../src/core/ui/configwidget.ui" line="472"/>
         <source>Show ScreenGrab in the system tray</source>
         <translation>Rādīt ScreenGrab paziņojumu laukā</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="402"/>
+        <location filename="../src/core/ui/configwidget.ui" line="412"/>
         <source> sec</source>
         <translation> s</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="469"/>
+        <location filename="../src/core/ui/configwidget.ui" line="479"/>
         <source>Minimize to tray on click close button</source>
         <translation>Noklikšķinot uz aizvēršanas pogas, minimizēt paziņojumu laukā</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="472"/>
+        <location filename="../src/core/ui/configwidget.ui" line="482"/>
         <source>Minimize to tray when closing</source>
         <translation>Aizverot minimizēt paziņojumu laukā</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="511"/>
+        <location filename="../src/core/ui/configwidget.ui" line="521"/>
         <source>Action</source>
         <translation>Darbība</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="516"/>
+        <location filename="../src/core/ui/configwidget.ui" line="526"/>
         <source>Shortcut</source>
         <translation>Saīsne</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="521"/>
+        <location filename="../src/core/ui/configwidget.ui" line="531"/>
         <source>New screen</source>
         <translation>Jauns ekrānattēls</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="526"/>
+        <location filename="../src/core/ui/configwidget.ui" line="536"/>
         <source>Save screen</source>
         <translation>Saglabāt ekrānattēlu</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="531"/>
+        <location filename="../src/core/ui/configwidget.ui" line="541"/>
         <source>Copy screen</source>
         <translation>Kopēt ekrānattēlu</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="541"/>
+        <location filename="../src/core/ui/configwidget.ui" line="551"/>
         <source>Quit</source>
         <translation>Iziet</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="551"/>
+        <location filename="../src/core/ui/configwidget.ui" line="561"/>
         <source>Selected shortcut:</source>
         <translation>Atlasītā saīsne:</translation>
     </message>
     <message>
-        <location filename="../src/core/ui/configwidget.ui" line="558"/>
+        <location filename="../src/core/ui/configwidget.ui" line="568"/>
         <source>Not defined</source>
         <translation>Nav definēts</translation>
     </message>
