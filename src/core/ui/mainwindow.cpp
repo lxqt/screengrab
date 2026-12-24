@@ -30,6 +30,7 @@
 #include <QTimer>
 #include <QToolButton>
 #include <QMenu>
+#include <KWindowSystem>
 
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent),
     _ui(new Ui::MainWindow), _conf(nullptr), _trayMenu(nullptr)
@@ -605,7 +606,16 @@ void MainWindow::restoreFromShot()
         _trayIcon->blockSignals(false);
         disableTrayMenuActions(false);
     }
+
     showNormal();
+    if (KWindowSystem::isPlatformX11())
+    {
+        raise();
+        if (windowHandle())
+        {
+            KWindowSystem::activateWindow(windowHandle());
+        }
+    }
 }
 
 void MainWindow::saveScreen()
