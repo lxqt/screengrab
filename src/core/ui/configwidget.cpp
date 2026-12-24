@@ -144,6 +144,7 @@ void ConfigDialog::loadSettings()
     _ui->cbxEnableExtView->setChecked(conf->getEnableExtView());
 
     _ui->checkFitInside->setChecked(conf->getFitInside());
+    _ui->checkShowSelectionHelp->setChecked(conf->getShowSelectionHelp());
 
     _ui->checkLastScreen->setChecked(conf->getRemLastScreen());
 }
@@ -226,6 +227,7 @@ void ConfigDialog::saveSettings()
     conf->setImageQuality(_ui->slideImgQuality->value());
     conf->setEnableExtView(_ui->cbxEnableExtView->isChecked());
     conf->setFitInside(_ui->checkFitInside->isChecked());
+    conf->setShowSelectionHelp(_ui->checkShowSelectionHelp->isChecked());
     conf->setRemLastScreen(_ui->checkLastScreen->isChecked());
 
     // save shortcuts in shortcutmanager

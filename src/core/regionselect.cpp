@@ -143,7 +143,7 @@ void RegionSelect::paintEvent(QPaintEvent *event)
 
     if (QGuiApplication::platformName() != QStringLiteral("wayland"))
         painter.drawPixmap(QPoint(0, 0), _desktopPixmapBkg);
-    else if (!_processSelection)
+    else if (!_processSelection && _conf->getShowSelectionHelp())
     { // the tip should be drawn here because the overlay is transparent under Wayland
         static const QString tip = QApplication::tr("Click and drag to draw a rectangle,\ndouble click or press Enter\nto take a screenshot,\nor press Escape to cancel.");
         QRect txtBgRect = painter.boundingRect(rect(), Qt::AlignHCenter | Qt::AlignTop, tip);
@@ -241,26 +241,29 @@ void RegionSelect::drawBackGround()
     // draw rect of desktop size in poainter
     painter.drawRect(QRect(QPoint(0, 0), geometry.size()));
 
-    QRect txtRect = geometry;
-    QString txtTip = QApplication::tr("Click and drag to draw a rectangle,\nright click to fit to edges,\ndouble click or press Enter\nto take a screenshot.");
+    if (_conf->getShowSelectionHelp())
+    {
+        QRect txtRect = geometry;
+        QString txtTip = QApplication::tr("Click and drag to draw a rectangle,\nright click to fit to edges,\ndouble click or press Enter\nto take a screenshot.");
 
-    txtRect.setHeight(qRound((float) (txtRect.height() / 10))); // rounded val of text rect height
+        txtRect.setHeight(qRound((float) (txtRect.height() / 10))); // rounded val of text rect height
 
-    painter.setPen(QPen(Qt::red)); // ste message rect border color
-    painter.setBrush(QBrush(QColor(255, 255, 255, 180), Qt::SolidPattern));
-    QRect txtBgRect = painter.boundingRect(txtRect, Qt::AlignCenter, txtTip);
+        painter.setPen(QPen(Qt::red)); // ste message rect border color
+        painter.setBrush(QBrush(QColor(255, 255, 255, 180), Qt::SolidPattern));
+        QRect txtBgRect = painter.boundingRect(txtRect, Qt::AlignCenter, txtTip);
 
-    // set height & width of bkg rect
-    txtBgRect.setX(txtBgRect.x() - 6);
-    txtBgRect.setY(txtBgRect.y() - 4);
-    txtBgRect.setWidth(txtBgRect.width() + 12);
-    txtBgRect.setHeight(txtBgRect.height() + 8);
+        // set height & width of bkg rect
+        txtBgRect.setX(txtBgRect.x() - 6);
+        txtBgRect.setY(txtBgRect.y() - 4);
+        txtBgRect.setWidth(txtBgRect.width() + 12);
+        txtBgRect.setHeight(txtBgRect.height() + 8);
 
-    painter.drawRect(txtBgRect);
+        painter.drawRect(txtBgRect);
 
-    // Draw the text
-    painter.setPen(QPen(Qt::black)); // black color pen
-    painter.drawText(txtBgRect, Qt::AlignCenter, txtTip);
+        // Draw the text
+        painter.setPen(QPen(Qt::black)); // black color pen
+        painter.drawText(txtBgRect, Qt::AlignCenter, txtTip);
+    }
 
     // set bkg to pallette widget
     QPalette newPalette = palette();
