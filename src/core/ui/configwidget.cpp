@@ -128,6 +128,16 @@ void ConfigDialog::loadSettings()
     _ui->editDateTmeTpl->setText(conf->getDateTimeTpl());
     _ui->cbxCopyFileName->setCurrentIndex(conf->getAutoCopyFilenameOnSaving());
 
+    if (QGuiApplication::platformName() == QStringLiteral("wayland"))
+    {
+        _ui->checkAutoCopy->setChecked(false);
+        _ui->checkAutoCopy->setEnabled(false);
+    }
+    else
+    {
+        _ui->checkAutoCopy->setChecked(conf->getAutoCopy());
+    }
+
     // display tab
     _ui->checkNotify->setChecked(conf->hasNotification());
     _ui->spinDuration->setValue(conf->getNotificationTimeout());
@@ -217,6 +227,8 @@ void ConfigDialog::saveSettings()
     conf->setDateTimeInFilename(_ui->checkIncDate->isChecked());
     conf->setDateTimeTpl(_ui->editDateTmeTpl->text());
     conf->setAutoCopyFilenameOnSaving(_ui->cbxCopyFileName->currentIndex());
+    if (QGuiApplication::platformName() != QStringLiteral("wayland"))
+        conf->setAutoCopy(_ui->checkAutoCopy->isChecked());
     conf->setAutoSave(_ui->checkAutoSave->isChecked());
     conf->setAutoSaveFirst(_ui->checkAutoSaveFirst->isChecked());
     conf->setCloseInTray(_ui->checkInTray->isChecked());
