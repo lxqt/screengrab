@@ -242,6 +242,7 @@ void Core::screenShot(bool first, bool delayed)
         checkAutoSave();
         _wnd->updatePixmap(_pixelMap);
         showScreenshot();
+        autoCopy();
         break;
     }
     case Core::Window:
@@ -250,6 +251,7 @@ void Core::screenShot(bool first, bool delayed)
         checkAutoSave();
         _wnd->updatePixmap(_pixelMap);
         showScreenshot();
+        autoCopy();
         break;
     }
     case Core::Area:
@@ -268,6 +270,7 @@ void Core::screenShot(bool first, bool delayed)
         getFullScreenPixmap(QGuiApplication::primaryScreen());
         _wnd->updatePixmap(_pixelMap);
         showScreenshot();
+        autoCopy();
         break;
     }
 }
@@ -639,6 +642,19 @@ void Core::copyScreen()
     sendNotify(message);
 }
 
+void Core::autoCopy()
+{
+    if (QGuiApplication::platformName() != QStringLiteral("wayland")
+        && _conf->getAutoCopy()
+        && !_pixelMap->isNull())
+    {
+        if (noWin())
+            copyScreen();
+        else
+            QTimer::singleShot(100, this, &Core::copyScreen);
+    }
+}
+
 void Core::openInExtViewer()
 {
     if (_conf->getEnableExtView())
@@ -754,6 +770,8 @@ void Core::regionGrabbed(bool grabbed)
 
     _wnd->updatePixmap(_pixelMap);
     showScreenshot();
+    if (grabbed)
+        autoCopy();
 
     // The selector should be closed only after it is hidden; otherwise, with the "-m"
     // command-line option, the app will exit because its last window will be closed.
