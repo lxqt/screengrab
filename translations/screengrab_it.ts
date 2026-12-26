@@ -463,12 +463,12 @@ to take a screenshot.</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="376"/>
         <source>Show instructions box when selecting a screen area</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il riquadro di istruzioni quando si seleziona un area di schermo</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="379"/>
         <source>Show help text during area selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra testo di aiuto durante selezione di un area</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="386"/>
