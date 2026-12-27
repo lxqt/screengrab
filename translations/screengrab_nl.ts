@@ -582,12 +582,12 @@ vergroot zodat het binnen de buitenste randen past</translation>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="376"/>
         <source>Show instructions box when selecting a screen area</source>
-        <translation type="unfinished"></translation>
+        <translation>Instructies tonen tijdens selecteren van een schermgebied</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="379"/>
         <source>Show help text during area selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Hulptekst tonen tijdens gebiedsselectie</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="386"/>
