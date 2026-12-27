@@ -582,12 +582,12 @@ might become larger to fit to outer edges</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="376"/>
         <source>Show instructions box when selecting a screen area</source>
-        <translation type="unfinished"></translation>
+        <translation>画面領域を選択する際に説明ボックスを表示する</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="379"/>
         <source>Show help text during area selection</source>
-        <translation type="unfinished"></translation>
+        <translation>範囲の選択中にヘルプテキストを表示する</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="386"/>

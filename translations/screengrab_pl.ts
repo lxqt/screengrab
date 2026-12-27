@@ -582,12 +582,12 @@ może zostać powiększony, aby wypełnić do zewnętrznych krawędzi</translati
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="376"/>
         <source>Show instructions box when selecting a screen area</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyświetl okno z instrukcjami podczas zaznaczania obszaru ekranu</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="379"/>
         <source>Show help text during area selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyświetl tekst pomocy podczas zaznaczania obszaru</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="386"/>
