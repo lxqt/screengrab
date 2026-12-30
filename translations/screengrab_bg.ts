@@ -582,12 +582,12 @@ might become larger to fit to outer edges</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="376"/>
         <source>Show instructions box when selecting a screen area</source>
-        <translation type="unfinished"></translation>
+        <translation>Показване на полето с инструкции при избор на област върху екрана</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="379"/>
         <source>Show help text during area selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Показване на помощен текст по време на избор на област</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="386"/>

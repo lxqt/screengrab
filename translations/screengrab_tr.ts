@@ -582,12 +582,12 @@ dış kenarlara sığacak şekilde büyüyebilir</translation>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="376"/>
         <source>Show instructions box when selecting a screen area</source>
-        <translation type="unfinished"></translation>
+        <translation>Bir ekran alanı seçildiğinde talimat penceresini göster</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="379"/>
         <source>Show help text during area selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Alan seçimi sırasında yardım metnini göster</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="386"/>
