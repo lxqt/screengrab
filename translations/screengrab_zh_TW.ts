@@ -582,12 +582,12 @@ might become larger to fit to outer edges</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="376"/>
         <source>Show instructions box when selecting a screen area</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示說明框，當進行選擇螢幕區域時</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="379"/>
         <source>Show help text during area selection</source>
-        <translation type="unfinished"></translation>
+        <translation>顯示說明文字，在區域選擇時期</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="386"/>
