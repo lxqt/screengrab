@@ -6,7 +6,7 @@
     <message>
         <location filename="../src/core/ui/about.cpp" line="40"/>
         <source>About</source>
-        <translation>Осы туралы</translation>
+        <translation>Бағдарлама туралы</translation>
     </message>
     <message>
         <location filename="../src/core/ui/about.cpp" line="41"/>
@@ -21,7 +21,7 @@
     <message>
         <location filename="../src/core/ui/about.cpp" line="99"/>
         <source>is a crossplatform application for fast creating screenshots of your desktop.</source>
-        <translation>жұмыс үстелінің скриншоттарын жылдам жасауға арналған кроссплатформалы қолданба.</translation>
+        <translation>жұмыс үстелінің скриншоттарын жылдам түсіруге арналған кроссплатформалы қолданба.</translation>
     </message>
     <message>
         <location filename="../src/core/ui/about.cpp" line="101"/>
@@ -56,12 +56,12 @@
     <message>
         <location filename="../src/core/ui/about.cpp" line="120"/>
         <source>You can join us and help us if you want. This is an invitation if you like this application.</source>
-        <translation>Қаласаңыз, бізге қосылып, көмектесе аласыз. Бұл қолданбаны ұнатсаңыз, сізді ынтымақтастыққа шақырамыз.</translation>
+        <translation>Қолданба ұнаса, бізге қосылып, үлес қоса аласыз.</translation>
     </message>
     <message>
         <location filename="../src/core/ui/about.cpp" line="123"/>
         <source>What you can do?</source>
-        <translation>Сіз не істей аласыз?</translation>
+        <translation>Қалай көмектесе аласыз?</translation>
     </message>
     <message>
         <location filename="../src/core/ui/about.cpp" line="126"/>
@@ -81,7 +81,7 @@
     <message>
         <location filename="../src/core/ui/about.cpp" line="131"/>
         <source>Bug tracker</source>
-        <translation>Ақаулар трекері</translation>
+        <translation>Қателерді бақылау жүйесі</translation>
     </message>
     <message>
         <location filename="../src/core/ui/about.cpp" line="142"/>
@@ -104,7 +104,7 @@
     <message>
         <location filename="../src/core/ui/configwidget.cpp" line="191"/>
         <source>Directory %1 does not exist. Do you want to create it?</source>
-        <translation>%1 бумасы жоқ. Оны жасауды қалайсыз ба?</translation>
+        <translation>«%1» бумасы жоқ. Оны жасау керек пе?</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.cpp" line="192"/>
@@ -120,7 +120,7 @@
     <message>
         <location filename="../src/core/ui/configwidget.cpp" line="281"/>
         <source>Do you want to reset the settings to the defaults?</source>
-        <translation>Баптауларды әдепкі мәндерге қайтаруды қалайсыз ба?</translation>
+        <translation>Баптауларды әдепкі мәндеріне қайтару керек пе?</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.cpp" line="315"/>
@@ -135,7 +135,7 @@
     <message>
         <location filename="../src/core/ui/configwidget.cpp" line="374"/>
         <source>This key is not supported on your system!</source>
-        <translation>Бұл перне жүйеңізде қолданылмайды!</translation>
+        <translation>Бұл пернеге жүйеде қолдау көрсетілмейді!</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.cpp" line="394"/>
@@ -148,22 +148,22 @@
     <message>
         <location filename="../src/core/core.cpp" line="66"/>
         <source>is a crossplatform application for fast creating screenshots of your desktop.</source>
-        <translation>жұмыс үстелінің скриншоттарын жылдам жасауға арналған кроссплатформалы қолданба.</translation>
+        <translation>жұмыс үстелінің скриншоттарын жылдам түсіруге арналған кроссплатформалы қолданба.</translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="70"/>
         <source>Take a fullscreen screenshot</source>
-        <translation>Толық экранды скриншот алу</translation>
+        <translation>Толық экранның скриншотын түсіру</translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="74"/>
         <source>Take a screenshot of the active window</source>
-        <translation>Белсенді терезенің скриншотын алу</translation>
+        <translation>Белсенді терезенің скриншотын түсіру</translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="78"/>
         <source>Take a screenshot of a selection of the screen</source>
-        <translation>Экранның таңдалған аймағының скриншотын алу</translation>
+        <translation>Экранның таңдалған аймағының скриншотын түсіру</translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="82"/>
@@ -183,12 +183,12 @@
     <message>
         <location filename="../src/core/core.cpp" line="587"/>
         <source>Saved to </source>
-        <translation>Сақталған жері </translation>
+        <translation>Сақталған орны </translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="609"/>
         <source>Name of saved file is copied to the clipboard</source>
-        <translation>Сақталған файлдың аты алмасу буферіне көшірілді</translation>
+        <translation>Сақталған файлдың атауы алмасу буферіне көшірілді</translation>
     </message>
     <message>
         <location filename="../src/core/core.cpp" line="615"/>
@@ -269,32 +269,32 @@
     <message>
         <location filename="../src/core/ui/mainwindow.ui" line="163"/>
         <source> sec</source>
-        <translation> сек</translation>
+        <translation> с</translation>
     </message>
     <message>
         <location filename="../src/core/ui/mainwindow.ui" line="222"/>
         <source>Zoom area around mouse</source>
-        <translation>Тышқан айналасындағы аймақты масштабтау</translation>
+        <translation>Курсор айналасындағы аймақты үлкейту</translation>
     </message>
     <message>
         <location filename="../src/core/ui/mainwindow.ui" line="229"/>
         <source>No window decoration</source>
-        <translation>Терезе безендіруі жоқ</translation>
+        <translation>Терезе безендіруін қоспау</translation>
     </message>
     <message>
         <location filename="../src/core/ui/mainwindow.ui" line="236"/>
         <source>Include mouse pointer</source>
-        <translation>Тышқан курсорын қосу</translation>
+        <translation>Тышқан курсорын қоса түсіру</translation>
     </message>
     <message>
         <location filename="../src/core/ui/mainwindow.ui" line="268"/>
         <source>toolBar</source>
-        <translation>саймандарПанелі</translation>
+        <translation>Саймандар панелі</translation>
     </message>
     <message>
         <location filename="../src/core/ui/mainwindow.cpp" line="44"/>
         <source>New</source>
-        <translation>Жаңа</translation>
+        <translation>Жаңа скриншот</translation>
     </message>
     <message>
         <location filename="../src/core/ui/mainwindow.cpp" line="45"/>
@@ -309,12 +309,12 @@
     <message>
         <location filename="../src/core/ui/mainwindow.cpp" line="47"/>
         <source>Options</source>
-        <translation>Опциялар</translation>
+        <translation>Баптаулар</translation>
     </message>
     <message>
         <location filename="../src/core/ui/mainwindow.cpp" line="48"/>
         <source>About</source>
-        <translation>Туралы</translation>
+        <translation>Бағдарлама туралы</translation>
     </message>
     <message>
         <location filename="../src/core/ui/mainwindow.cpp" line="49"/>
@@ -350,7 +350,7 @@
     <message>
         <location filename="../src/core/ui/mainwindow.cpp" line="647"/>
         <source>Save As...</source>
-        <translation>Қалай сақтау...</translation>
+        <translation>Басқаша сақтау...</translation>
     </message>
 </context>
 <context>
@@ -361,9 +361,10 @@
 double click or press Enter
 to take a screenshot,
 or press Escape to cancel.</source>
-        <translation>Тіктөртбұрышты сызу үшін шертіп, сүйреңіз,
-скриншот алу үшін екі рет шертіңіз немесе Enter басыңыз,
-немесе бас тарту үшін Escape басыңыз.</translation>
+        <translation>Тіктөртбұрыш сызу үшін шертіп, сүйреңіз.
+Скриншот түсіру үшін екі рет шертіңіз
+немесе Enter пернесін басыңыз.
+Бас тарту үшін Escape пернесін басыңыз.</translation>
     </message>
     <message>
         <location filename="../src/core/regionselect.cpp" line="247"/>
@@ -371,9 +372,10 @@ or press Escape to cancel.</source>
 right click to fit to edges,
 double click or press Enter
 to take a screenshot.</source>
-        <translation>Тіктөртбұрышты сызу үшін шертіп, сүйреңіз,
-жиектерге сәйкестендіру үшін оң жақпен шертіңіз,
-скриншот алу үшін екі рет шертіңіз немесе Enter басыңыз.</translation>
+        <translation>Тіктөртбұрыш сызу үшін шертіп, сүйреңіз.
+Жиектерге сәйкестендіру үшін оң жақ батырмамен шертіңіз.
+Скриншот түсіру үшін екі рет шертіңіз
+немесе Enter пернесін басыңыз.</translation>
     </message>
     <message>
         <location filename="../src/core/regionselect.cpp" line="308"/>
@@ -386,12 +388,12 @@ to take a screenshot.</source>
     <message>
         <location filename="../src/modules/extedit/moduleextedit.cpp" line="35"/>
         <source>External edit</source>
-        <translation>Сыртқы түзету</translation>
+        <translation>Басқа қолданбада түзету</translation>
     </message>
     <message>
         <location filename="../src/modules/extedit/moduleextedit.cpp" line="46"/>
         <source>Edit in...</source>
-        <translation>Мынада түзету...</translation>
+        <translation>Басқа қолданбада түзету...</translation>
     </message>
 </context>
 <context>
@@ -413,7 +415,7 @@ to take a screenshot.</source>
         <location filename="../src/core/ui/configwidget.ui" line="26"/>
         <location filename="../src/core/ui/configwidget.ui" line="546"/>
         <source>Options</source>
-        <translation>Опциялар</translation>
+        <translation>Баптаулар</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="35"/>
@@ -433,7 +435,7 @@ to take a screenshot.</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="50"/>
         <source>Shortcuts</source>
-        <translation>Жарлықтар</translation>
+        <translation>Пернелер тіркесімдері</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="74"/>
@@ -443,7 +445,7 @@ to take a screenshot.</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="80"/>
         <source>Path to default selection dir for saving</source>
-        <translation>Сақтау үшін таңдалатын әдепкі буманың жолы</translation>
+        <translation>Әдепкі сақтау бумасының жолы</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="93"/>
@@ -463,12 +465,12 @@ to take a screenshot.</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="119"/>
         <source>Name:</source>
-        <translation>Аты:</translation>
+        <translation>Атауы:</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="126"/>
         <source>Default filename</source>
-        <translation>Әдепкі файл аты</translation>
+        <translation>Әдепкі файл атауы</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="137"/>
@@ -483,7 +485,7 @@ to take a screenshot.</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="169"/>
         <source>Copy file name to the clipboard when saving</source>
-        <translation>Сақтау кезінде файл атын алмасу буферіне көшіру</translation>
+        <translation>Сақтағанда файл атауын алмасу буферіне көшіру</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="183"/>
@@ -493,7 +495,7 @@ to take a screenshot.</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="188"/>
         <source>Copy file name only</source>
-        <translation>Тек файл атын көшіру</translation>
+        <translation>Тек файл атауын көшіру</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="193"/>
@@ -513,12 +515,12 @@ to take a screenshot.</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="274"/>
         <source>Inserting current date time into saved filename</source>
-        <translation>Сақталатын файл атына ағымдағы күнді/уақытты кірістіру</translation>
+        <translation>Сақталатын файл атауына ағымдағы күн мен уақытты кірістіру</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="277"/>
         <source>Insert current date and time in file name</source>
-        <translation>Файл атына ағымдағы күнді және уақытты кірістіру</translation>
+        <translation>Файл атауына ағымдағы күн мен уақытты кірістіру</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="286"/>
@@ -533,7 +535,7 @@ to take a screenshot.</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="321"/>
         <source>Automatically saving screenshots in grabbing process</source>
-        <translation>Түсіру процесі кезінде скриншоттарды автоматты түрде сақтау</translation>
+        <translation>Скриншоттарды түсіргенде автоматты түрде сақтау</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="324"/>
@@ -548,48 +550,49 @@ to take a screenshot.</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="345"/>
         <source>Allow run multiplies copy of ScreenGrab</source>
-        <translation>ScreenGrab-тың бірнеше көшірмесін іске қосуға рұқсат ету</translation>
+        <translation>ScreenGrab қолданбасының бірнеше данасын іске қосуға рұқсат ету</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="348"/>
         <source>Allow multiple instances of ScreenGrab</source>
-        <translation>ScreenGrab-тың бірнеше данасына рұқсат ету</translation>
+        <translation>ScreenGrab қолданбасының бірнеше данасына рұқсат ету</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="355"/>
         <source>Open in external viewer on double click</source>
-        <translation>Екі рет шерткенде сыртқы қарап шығу құралында ашу</translation>
+        <translation>Екі рет шерткенде сыртқы сурет қарау құралында ашу</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="358"/>
         <source>Enable external viewer</source>
-        <translation>Сыртқы қарап шығу құралын іске қосу</translation>
+        <translation>Сыртқы сурет қарау құралын қолдану</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="365"/>
         <source>If this is unchecked, the selected area
 might become larger to fit to outer edges</source>
-        <translation>Бұл белгіленбесе, таңдалған аймақ сыртқы жиектерге сыю үшін үлкенірек болуы мүмкін</translation>
+        <translation>Бұл баптау сөндірулі болса, сыртқы жиектерге сыю үшін
+таңдалған аймақ үлкеюі мүмкін</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="369"/>
         <source>Fit to edges inside selected area by right clicking</source>
-        <translation>Оң жақ батырмамен шерту арқылы таңдалған аймақ ішіндегі жиектерге сыйғызу</translation>
+        <translation>Оң жақ батырмамен шерткенде таңдалған аймақтың ішкі жиектеріне сыйдыру</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="376"/>
         <source>Show instructions box when selecting a screen area</source>
-        <translation type="unfinished"></translation>
+        <translation>Экран аймағын таңдағанда нұсқаулар терезесін көрсету</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="379"/>
         <source>Show help text during area selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Аймақты таңдағанда көмек мәтінін көрсету</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="386"/>
         <source>With multiple screens</source>
-        <translation>Бірнеше экранмен</translation>
+        <translation>Бірнеше экран болса</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="389"/>
@@ -609,22 +612,22 @@ might become larger to fit to outer edges</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="472"/>
         <source>Show ScreenGrab in the system tray</source>
-        <translation>ScreenGrab-ты жүйелік трейде көрсету</translation>
+        <translation>ScreenGrab таңбашасын жүйелік трейде көрсету</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="412"/>
         <source> sec</source>
-        <translation> сек</translation>
+        <translation> с</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="479"/>
         <source>Minimize to tray on click close button</source>
-        <translation>Жабу батырмасын шерткенде трейге жиыру</translation>
+        <translation>Жабу батырмасын шерткенде жүйелік трейге қайыру</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="482"/>
         <source>Minimize to tray when closing</source>
-        <translation>Жабу кезінде трейге жиыру</translation>
+        <translation>Жапқанда жүйелік трейге қайыру</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="521"/>
@@ -634,22 +637,22 @@ might become larger to fit to outer edges</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="526"/>
         <source>Shortcut</source>
-        <translation>Жарлық</translation>
+        <translation>Пернелер тіркесімі</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="531"/>
         <source>New screen</source>
-        <translation>Жаңа экран</translation>
+        <translation>Жаңа скриншот түсіру</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="536"/>
         <source>Save screen</source>
-        <translation>Экранды сақтау</translation>
+        <translation>Скриншотты сақтау</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="541"/>
         <source>Copy screen</source>
-        <translation>Экранды көшіру</translation>
+        <translation>Скриншотты көшіру</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="551"/>
@@ -659,7 +662,7 @@ might become larger to fit to outer edges</source>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="561"/>
         <source>Selected shortcut:</source>
-        <translation>Таңдалған жарлық:</translation>
+        <translation>Таңдалған пернелер тіркесімі:</translation>
     </message>
     <message>
         <location filename="../src/core/ui/configwidget.ui" line="568"/>
